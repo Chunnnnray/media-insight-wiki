@@ -1,0 +1,138 @@
+[
+  {
+    "id": "framing-theory",
+    "title": "框架理論",
+    "en_title": "Framing Theory",
+    "category": "傳播理論",
+    "scholar": "Erving Goffman / Robert Entman",
+    "summary": "媒體透過「選擇」與「凸顯」事件的特定面向，定義問題、歸因責任與暗示解方，同時忽略其他脈絡，進而影響閱聽人對議題的理解。",
+    "analytical_questions": [
+      "文本選擇了哪一個切入角度或情緒標籤來定義這件事？",
+      "哪些人物或立場被放進聚光燈下，又有哪些聲音被省略？",
+      "標題與形容詞如何暗示讀者的責任歸屬或價值判斷？"
+    ],
+    "core_keywords": ["框架理論", "框架", "Framing", "Entman", "新聞框架", "凸顯", "詮釋架構"],
+    "cue_keywords": ["角度", "標題", "片面", "強調", "忽略", "歸咎", "形容", "包裝", "帶風向", "單一觀點", "爭議", "報導", "新聞"],
+    "taiwan_case": "台灣重大交通或社會事件報導中，媒體常透過『個人疏失』或『制度缺陷』不同框架，引導公眾產生截然不同的究責方向。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "orientalism",
+    "title": "東方主義",
+    "en_title": "Orientalism",
+    "category": "傳播理論",
+    "scholar": "Edward Said",
+    "summary": "西方文化與媒體長期以自身為理性、現代的中心，將東方建構為神祕、落後、被動或充滿異國情調的「他者」，藉此正當化文化與權力的不對等。",
+    "analytical_questions": [
+      "文本如何描繪西方與亞洲／東方角色的性格與能動性？",
+      "誰掌握敘事主導權與拯救者位置，誰被放在陪襯或奇觀位置？",
+      "是否反覆使用神祕、武術、古老傳統等單一文化刻板印象？"
+    ],
+    "core_keywords": ["東方主義", "Orientalism", "薩依德", "Said", "他者", "異國情調", "後殖民"],
+    "cue_keywords": ["好萊塢", "西方", "亞洲", "東方", "白人", "救世主", "英雄", "神祕", "古老", "武術", "配角", "陪襯", "刻板印象", "電影", "影評"],
+    "taiwan_case": "好萊塢動作片或國際媒體報導台灣與亞洲城市時，常以霓虹夜市、神祕儀式作為背景符號，卻鮮少賦予在地角色複雜的敘事主體性。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "media-representation",
+    "title": "媒體再現與刻板印象",
+    "en_title": "Media Representation",
+    "category": "傳播理論",
+    "scholar": "Stuart Hall",
+    "summary": "媒體並非像鏡子般直接反映現實，而是透過符號、影像與語言主動『建構』特定族群、性別與階級的意義，長期重複便形成難以鬆動的刻板印象。",
+    "analytical_questions": [
+      "文本賦予不同性別、族群或職業角色什麼樣的固定形象？",
+      "這些描繪強化了既有社會偏見，還是提供了多元反轉的再現？",
+      "誰擁有發言權來定義這個群體的樣貌？"
+    ],
+    "core_keywords": ["媒體再現", "再現", "Representation", "Stuart Hall", "霍爾", "刻板印象", "符號建構"],
+    "cue_keywords": ["角色", "形象", "女性", "男性", "族群", "少數", "弱勢", "標籤", "描繪", "主導權", "陪襯", "性別", "廣告", "影評", "偏見"],
+    "taiwan_case": "台灣早期家事與保健食品廣告常將照顧者預設為女性形象，近年部分品牌開始透過多元家庭與男性育兒再現打破單一性別框架。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "agenda-setting",
+    "title": "議程設定理論",
+    "en_title": "Agenda-Setting Theory",
+    "category": "傳播理論",
+    "scholar": "Maxwell McCombs & Donald Shaw",
+    "summary": "媒體未必能決定人們『怎麼想』，卻非常擅長透過版面篇幅、頭條位置與重複曝光，決定人們『去想哪些事』，將媒體議程轉化為公眾議程。",
+    "analytical_questions": [
+      "文本透過何種曝光強度或緊迫感，讓這個議題看起來比其他事更重要？",
+      "有哪些結構性議題可能因為版面排擠而被推到公眾視野之外？",
+      "高頻率討論是否進一步引導了公眾對該議題屬性的評價（第二層議程設定）？"
+    ],
+    "core_keywords": ["議程設定", "Agenda-Setting", "McCombs", "Shaw", "公眾議程", "媒體議程", "顯著性"],
+    "cue_keywords": ["頭條", "焦點", "熱搜", "洗版", "關注", "版面", "連日", "議題", "重要", "輿論", "排擠", "討論度", "新聞"],
+    "taiwan_case": "台灣電視新聞與社群熱搜常連續多日聚焦單一娛樂或行車糾紛，使原本同步進行的政策修法或公共預算議題失去公眾能見度。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "spiral-of-silence",
+    "title": "沉默螺旋理論",
+    "en_title": "Spiral of Silence",
+    "category": "傳播理論",
+    "scholar": "Elisabeth Noelle-Neumann",
+    "summary": "人們因害怕在群體中遭到孤立，會持續偵測周遭的『意見氣候』；當感覺自己屬於少數派時便傾向保持沉默，使看似多數的聲音更加放大，形成螺旋效應。",
+    "analytical_questions": [
+      "文本或留言區是否營造出『大家都這樣想』的壓倒性意見氣候？",
+      "反對意見是否面臨貼標籤、出征或道德施壓，導致不同立場者不敢發聲？",
+      "看似一致的輿論，究竟是真實多數，還是沉默螺旋下的放大結果？"
+    ],
+    "core_keywords": ["沉默螺旋", "Spiral of Silence", "意見氣候", "孤立恐懼", "多數意見", "從眾"],
+    "cue_keywords": ["不敢說", "風向", "出征", "炎上", "留言區", "一面倒", "公審", "少數", "閉嘴", "孤立", "主流", "社群", "網紅", "抵制"],
+    "taiwan_case": "台灣社群平台（如 Threads、Dcard）發生公關或網紅爭議時，強烈的單一風向常讓持中立或異議的網友選擇潛水，進一步強化輿論一面倒的錯覺。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "echo-chamber-filter-bubble",
+    "title": "演算法推薦與同溫層效應",
+    "en_title": "Algorithmic Recommendation & Echo Chambers",
+    "category": "媒體議題",
+    "scholar": "Eli Pariser / Cass Sunstein",
+    "summary": "社群平台依據互動率與停留時間個人化推播內容，使使用者反覆接觸強化既有立場的資訊，進而加劇資訊繭房、極化對立與跨群體對話困難。",
+    "analytical_questions": [
+      "這則內容是否刻意設計了高情緒喚起（憤怒、焦慮、優越感）以博取演算法互動？",
+      "文本預設的目標讀者是否局限於特定同溫層，並將外部群體簡化為敵對立場？",
+      "平台推播機制如何放大了這段內容的擴散速度？"
+    ],
+    "core_keywords": ["同溫層", "回音室", "過濾氣泡", "Echo Chamber", "Filter Bubble", "演算法", "資訊繭房", "極化"],
+    "cue_keywords": ["推播", "流量", "演算法", "按讚", "分享", "轉發", "觸及", "社群", "極端", "對立", "貼文", "短影音", "脆", "Threads"],
+    "taiwan_case": "台灣社群使用者在選舉或消費抵制議題中，常因演算法持續推播相似立場貼文，而對另一群人的真實想法感到陌生與震驚。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "consumerism-commodity-fetishism",
+    "title": "消費文化與符號消費",
+    "en_title": "Consumer Culture & Sign Consumption",
+    "category": "傳播理論",
+    "scholar": "Jean Baudrillard",
+    "summary": "當代廣告與行銷不再只販售商品的實用功能，而是販售附加在商品上的身分認同、階級品味與情感幻想（符號價值），促使消費者透過購買建構理想自我。",
+    "analytical_questions": [
+      "這則文案主要強調商品的實際功用，還是在販售某種理想生活與身分象徵？",
+      "文本如何製造匱乏感或焦慮，讓讀者覺得『擁有它才算成功／被愛』？",
+      "品牌把哪些抽象情感（自由、高級感、自我實現）綁定在商品上？"
+    ],
+    "core_keywords": ["符號消費", "布希亞", "Baudrillard", "消費文化", "擬像", "符號價值", "商品拜物教"],
+    "cue_keywords": ["廣告", "文案", "限量", "質感", "高級", "輕奢", "犒賞", "值得擁有", "夢想", "品味", "生活風格", "網美", "業配", "團購", "品牌"],
+    "taiwan_case": "台灣社群常見的精品開箱、質感生活選物與限定聯名行銷，往往將日常用品轉化為展現生活品味與社群認同的符號。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  },
+  {
+    "id": "digital-afterlife-affordances",
+    "title": "數位逝者、科技能供性與 AI 哀悼倫理",
+    "en_title": "Digital Afterlife, Affordances & Generative Ghosts",
+    "category": "媒體議題",
+    "scholar": "Timothy Recuber / Morris & Brubaker / Hollanek & Nowaczyk-Basińska",
+    "summary": "數位媒體的能供性讓逝者遺存轉化為『數位靈魂』並帶來現代『復魅』；生成式 AI 更催生可互動的『生成式幽靈』，在療癒陪伴之外引發雙向同意、死後尊嚴與二次死亡等倫理難題。",
+    "analytical_questions": [
+      "這則 AI 復活或數位紀念案例採用『再現』還是『轉世』的擬人化隱喻？",
+      "是否同時尊重資料捐贈者（逝者）尊嚴與在世互動者的同意權？",
+      "商業化運作背後是否存在廣告置入、心理依賴或服務終止造成的二次死亡風險？"
+    ],
+    "core_keywords": ["數位逝者", "數位靈魂", "生成式幽靈", "能供性", "復魅", "AI 復活", "哀悼倫理", "雙向同意", "二次死亡"],
+    "cue_keywords": ["AI復活", "復活", "逝者", "哀悼", "悼念", "過世", "亡者", "紀念帳號", "虛擬化身", "語音重建", "深偽", "Deepfake", "包小柏", "豬哥亮"],
+    "taiwan_case": "2025 年台灣出現豬哥亮 AI 登台與包小柏為已逝女兒及企業家重建 AI 虛擬形象等案例，引發社會對 AI 復活商業化與哀悼倫理的熱議。",
+    "wiki_url": "https://chunnnnray.github.io/media-insight-wiki/"
+  }
+]
