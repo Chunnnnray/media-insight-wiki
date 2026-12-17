@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Insight Wiki 2.0｜AI 媒體觀察研究室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #111328;
+      --bg-main: #151730;
+      --bg-sidebar: #161836;
+      --bg-panel: rgba(25, 27, 58, 0.88);
+      --bg-panel-solid: #1B1D3E;
+      --bg-input: rgba(15, 17, 38, 0.85);
+      --border-soft: rgba(146, 156, 224, 0.24);
+      --border-hover: rgba(240, 142, 200, 0.6);
+      --pink: #F08EC8;
+      --pink-strong: #EB7FC0;
+      --pink-soft: rgba(240, 142, 200, 0.16);
+      --cyan: #74CCFF;
+      --cyan-soft: rgba(116, 204, 255, 0.14);
+      --lavender: #B89BFF;
+      --mint: #6EE7B7;
+      --warn: #FBBF24;
+      --danger: #FB7185;
+      --ink: #F4F5FD;
+      --ink-sub: #C3C8E8;
+      --muted: #868CB8;
+      --shadow-glow: 0 12px 36px rgba(8, 9, 24, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 細緻像素掃描線質感（低透明度，不影響閱讀） */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* ================= 整體寬敞雙欄佈局 ================= */
+    .layout {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ================= 左側導覽欄 ================= */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #181B3A 0%, #141631 65%, #12132A 100%);
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0 18px;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .brand-box {
+      padding: 0 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 46px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(184, 155, 255, 0.35));
+    }
+
+    .brand-title {
+      font-family: 'Silkscreen', 'DotGothic16', monospace;
+      font-size: 17px;
+      line-height: 1.28;
+      color: var(--ink);
+      letter-spacing: 0.4px;
+    }
+
+    .ver-badge {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 5px;
+      padding: 1px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #161834;
+      background: var(--pink);
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(240, 142, 200, 0.5);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 22px;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(184, 155, 255, 0.09);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(184, 155, 255, 0.24) 0%, rgba(184, 155, 255, 0.05) 100%);
+      border-left-color: var(--pink);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .new-pill {
+      margin-left: auto;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--pink);
+      color: #161834;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .count-pill {
+      margin-left: auto;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(116, 204, 255, 0.14);
+      border: 1px solid rgba(116, 204, 255, 0.3);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 16px 18px 0;
+      position: relative;
+    }
+
+    .sidebar-city-art {
+      width: 100%;
+      height: 82px;
+      opacity: 0.72;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .status-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 17, 38, 0.75);
+      border: 1px solid var(--border-soft);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--warn);
+      box-shadow: 0 0 8px currentColor;
+    }
+    .status-dot.ok { background: var(--mint); color: var(--mint); }
+    .status-dot.warn { background: var(--warn); color: var(--warn); }
+    .status-dot.err { background: var(--danger); color: var(--danger); }
+
+    .api-config-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px dashed rgba(146, 156, 224, 0.36);
+      background: transparent;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.16s;
+      margin-bottom: 12px;
+    }
+    .api-config-btn:hover {
+      border-color: var(--pink);
+      color: var(--ink);
+      background: rgba(240, 142, 200, 0.1);
+    }
+
+    .nccu-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+
+    /* ================= 右側主畫面 ================= */
+    .main-area {
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(184, 155, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(116, 204, 255, 0.08), transparent 45%),
+        var(--bg-main);
+      overflow-x: hidden;
+    }
+
+    /* ===== Hero 暮色像素城市橫幅 ===== */
+    .hero-banner {
+      position: relative;
+      min-height: 292px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(184, 155, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 36px 38px;
+      background: linear-gradient(180deg, #272B5E 0%, #5B4F8F 44%, #BD7DB7 82%, #E5A0C5 100%);
+    }
+
+    .hero-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 19, 40, 0.25) 0%,
+        rgba(17, 19, 40, 0.12) 45%,
+        rgba(21, 23, 48, 0.72) 86%,
+        #151730 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-top-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-shell {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 310px;
+      background: rgba(17, 19, 42, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 12px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .search-shell:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(240, 142, 200, 0.18);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input::placeholder { color: rgba(226, 230, 255, 0.62); }
+
+    .search-btn {
+      background: none;
+      border: none;
+      color: var(--ink-sub);
+      cursor: pointer;
+      display: inline-flex;
+      padding: 2px;
+    }
+    .search-btn:hover { color: var(--pink); }
+
+    .hero-title-block {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin: 18px auto 6px;
+      max-width: 720px;
+    }
+
+    .hero-main-title {
+      font-family: 'Silkscreen', 'DotGothic16', monospace;
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+      text-shadow:
+        0 3px 0 rgba(27, 29, 62, 0.85),
+        0 0 22px rgba(240, 142, 200, 0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-sparkle {
+      color: #FFE4F5;
+      font-size: 0.72em;
+      filter: drop-shadow(0 0 8px rgba(240, 142, 200, 0.9));
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .hero-sub-bar {
+      margin-top: 8px;
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      font-size: clamp(16px, 2vw, 22px);
+      letter-spacing: 3px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(17, 19, 40, 0.8);
+    }
+
+    .hero-slashes {
+      color: var(--pink);
+      letter-spacing: 1px;
+      margin: 0 10px;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(244, 245, 253, 0.9);
+      text-shadow: 0 1px 8px rgba(17, 19, 40, 0.9);
+      letter-spacing: 1.2px;
+    }
+
+    /* ===== 主內容容器（寬敞留白） ===== */
+    .content-wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 1040px;
+      margin: -22px auto 0;
+      padding: 0 32px 64px;
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* ===== 核心發光切角卡片（對應附圖 AI 媒體分析工具） ===== */
+    .cyber-frame {
+      position: relative;
+      padding: 2px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 48%, var(--cyan) 100%);
+      box-shadow:
+        0 0 24px rgba(240, 142, 200, 0.18),
+        0 0 36px rgba(116, 204, 255, 0.12),
+        var(--shadow-glow);
+      margin-bottom: 34px;
+    }
+
+    .cyber-frame-inner {
+      background: linear-gradient(180deg, rgba(27, 29, 62, 0.95) 0%, rgba(20, 22, 49, 0.97) 100%);
+      border-radius: 12px;
+      padding: 24px 28px 26px;
+    }
+
+    .tool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+
+    .star-accent {
+      color: var(--pink);
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(240, 142, 200, 0.7);
+    }
+
+    .tool-desc {
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    .demo-chips-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .demo-chip {
+      background: rgba(116, 204, 255, 0.08);
+      border: 1px solid rgba(116, 204, 255, 0.28);
+      color: var(--ink-sub);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .demo-chip:hover {
+      background: rgba(240, 142, 200, 0.18);
+      border-color: var(--pink);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 216px;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .textarea-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-textarea {
+      width: 100%;
+      min-height: 158px;
+      resize: vertical;
+      background: var(--bg-input);
+      border: 1px solid rgba(146, 156, 224, 0.28);
+      border-radius: 10px;
+      padding: 16px 18px 34px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.72;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .media-textarea::placeholder { color: var(--muted); }
+    .media-textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(116, 204, 255, 0.14);
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .tool-side-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .holo-art {
+      width: 100%;
+      max-width: 196px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(116, 204, 255, 0.28));
+    }
+
+    .btn-analyze {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #F194CC 0%, #E27EC0 100%);
+      color: #161834;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 20px rgba(240, 142, 200, 0.42);
+      transition: all 0.18s ease;
+    }
+    .btn-analyze:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(240, 142, 200, 0.68);
+      filter: brightness(1.06);
+    }
+    .btn-analyze:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .sub-action-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .sub-action-link:hover { color: var(--ink-sub); }
+
+    /* ===== 提示橫幅與載入狀態 ===== */
+    .alert-bar {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+    .alert-bar.show { display: block; }
+    .alert-bar.error {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #FECDD3;
+    }
+    .alert-bar.info {
+      background: rgba(116, 204, 255, 0.12);
+      border: 1px solid rgba(116, 204, 255, 0.4);
+      color: #D8F1FF;
+    }
+
+    .loading-panel {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid rgba(116, 204, 255, 0.35);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+    .loading-panel.show { display: block; }
+    .loading-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+    .pixel-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(116, 204, 255, 0.25);
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .skel {
+      height: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, rgba(146,156,224,0.12) 25%, rgba(240,142,200,0.2) 50%, rgba(146,156,224,0.12) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ===== 分析結果區塊（分析完成後平滑展開，寬敞不擁擠） ===== */
+    .results-section {
+      display: none;
+      margin-bottom: 40px;
+      animation: fadeUp 0.32s ease;
+    }
+    .results-section.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .res-tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: rgba(25, 27, 58, 0.65);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s;
+    }
+    .res-tab-btn:hover {
+      border-color: var(--lavender);
+      color: #FFFFFF;
+    }
+    .res-tab-btn.active {
+      background: linear-gradient(90deg, rgba(240, 142, 200, 0.22), rgba(116, 204, 255, 0.16));
+      border-color: var(--pink);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .res-panel { display: none; }
+    .res-panel.active { display: block; }
+
+    .summary-banner {
+      background: linear-gradient(135deg, rgba(35, 38, 82, 0.9), rgba(25, 27, 58, 0.92));
+      border: 1px solid rgba(240, 142, 200, 0.38);
+      border-left: 4px solid var(--pink);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .tag.pink { background: var(--pink-soft); color: #F9B8DF; border: 1px solid rgba(240,142,200,0.35); }
+    .tag.cyan { background: var(--cyan-soft); color: #A6DFFF; border: 1px solid rgba(116,204,255,0.35); }
+    .tag.mint { background: rgba(110, 231, 183, 0.14); color: #A7F3D0; border: 1px solid rgba(110,231,183,0.3); }
+    .tag.muted { background: rgba(146,156,224,0.12); color: var(--ink-sub); border: 1px solid var(--border-soft); }
+
+    .summary-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #F8F8FF;
+    }
+
+    .sub-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 24px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .theory-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.18s ease;
+    }
+    .theory-card:hover {
+      border-color: rgba(116, 204, 255, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(8, 9, 24, 0.45);
+    }
+
+    .theory-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .theory-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--cyan);
+      margin-top: 2px;
+      display: block;
+    }
+    .theory-scholar {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 0 12px;
+    }
+
+    .detail-box {
+      background: rgba(15, 17, 38, 0.6);
+      border: 1px solid rgba(146, 156, 224, 0.16);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.68;
+    }
+    .detail-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--pink);
+      margin-bottom: 4px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(146, 156, 224, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 17, 38, 0.55);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ghost-btn:hover {
+      border-color: var(--pink);
+      color: #FFFFFF;
+      background: rgba(240, 142, 200, 0.16);
+    }
+
+    .deep-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .deep-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .deep-box h4 {
+      font-size: 14px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .deep-box p {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.72;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .q-btn {
+      text-align: left;
+      padding: 11px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: rgba(25, 27, 58, 0.72);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s;
+    }
+    .q-btn:hover {
+      border-color: var(--pink);
+      background: rgba(240, 142, 200, 0.14);
+    }
+
+    /* RAG Trace 表格 */
+    .trace-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .trace-table th, .trace-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(146, 156, 224, 0.14);
+      vertical-align: top;
+    }
+    .trace-table th {
+      background: rgba(15, 17, 38, 0.75);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 12px;
+    }
+    .score-track {
+      width: 84px;
+      height: 7px;
+      border-radius: 3px;
+      background: rgba(146, 156, 224, 0.18);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+    }
+
+    /* ===== 延伸追問對話面板（內嵌於結果區，寬敞易讀） ===== */
+    .chat-card {
+      margin-top: 26px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(116, 204, 255, 0.34);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .chat-card-head {
+      padding: 15px 22px;
+      background: rgba(15, 17, 38, 0.72);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chat-context-meta {
+      font-size: 12px;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    }
+
+    .chat-stream {
+      padding: 20px 22px;
+      max-height: 390px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 1.72;
+      word-break: break-word;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #3C3D7A, #2D3268);
+      border: 1px solid rgba(184, 155, 255, 0.45);
+      color: #FFFFFF;
+      border-bottom-right-radius: 3px;
+    }
+    .bubble.assistant {
+      align-self: flex-start;
+      background: rgba(15, 17, 38, 0.76);
+      border: 1px solid rgba(240, 142, 200, 0.32);
+      color: var(--ink);
+      border-bottom-left-radius: 3px;
+    }
+    .bubble.sys {
+      align-self: center;
+      max-width: 100%;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.32);
+      color: #A7F3D0;
+      font-size: 12px;
+    }
+    .bubble ul { padding-left: 18px; margin: 6px 0; }
+    .bubble p + p { margin-top: 8px; }
+
+    .quick-followups {
+      padding: 0 22px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-q {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 142, 200, 0.32);
+      background: rgba(240, 142, 200, 0.08);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .quick-q:hover {
+      border-color: var(--pink);
+      background: rgba(240, 142, 200, 0.2);
+      color: #FFFFFF;
+    }
+
+    .chat-input-bar {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-soft);
+      background: rgba(15, 17, 38, 0.65);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-height: 42px;
+      max-height: 110px;
+      resize: none;
+      background: rgba(25, 27, 58, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 10px 14px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--pink); }
+
+    .chat-send {
+      height: 42px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      color: #151730;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s;
+    }
+    .chat-send:hover:not(:disabled) { filter: brightness(1.08); }
+    .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== 底部「✦ 探索更多」三欄卡片（完全對應附圖） ===== */
+    .explore-head {
+      margin-bottom: 16px;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .explore-card {
+      background: linear-gradient(180deg, rgba(28, 31, 66, 0.88), rgba(20, 22, 48, 0.92));
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .explore-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(8, 9, 24, 0.5), 0 0 18px rgba(240, 142, 200, 0.16);
+    }
+
+    .explore-icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .explore-info h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+    .explore-info p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .explore-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 18px;
+      transition: transform 0.18s, color 0.18s;
+    }
+    .explore-card:hover .explore-arrow {
+      color: var(--pink);
+      transform: translateX(3px);
+    }
+
+    /* ===== 次頁面共用樣式（理論圖書館 / 案例頁 / 關於頁） ===== */
+    .page-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+      background: rgba(25, 27, 58, 0.7);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: #FFFFFF;
+    }
+
+    .case-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .case-excerpt {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      background: rgba(15, 17, 38, 0.65);
+      border-left: 3px solid var(--cyan);
+      padding: 12px 14px;
+      border-radius: 6px;
+      line-height: 1.72;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    /* ===== Modal 視窗 ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 24, 0.74);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #1A1D3D;
+      border: 1px solid rgba(240, 142, 200, 0.45);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 18px; color: #FFFFFF; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--pink); }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #111328;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      margin: 8px 0 10px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--cyan); }
+
+    /* ===== 響應式 ===== */
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 16px 18px;
+      }
+      .brand-box { flex-direction: row; align-items: center; padding: 0 0 12px; }
+      .nav-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .nav-item { width: auto; padding: 8px 12px; border-left: none; border-radius: 8px; }
+      .sidebar-city-art { display: none; }
+      .sidebar-bottom { padding: 12px 0 0; }
+      .tool-grid, .explore-grid, .deep-two-col, .about-grid { grid-template-columns: 1fr; }
+      .holo-art { display: none; }
+      .content-wrap { padding: 0 18px 48px; }
+      .hero-banner { padding: 16px 18px 34px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- ================= 左側導覽欄 ================= -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <!-- 像素開書 Logo SVG -->
+      <svg class="brand-icon" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect x="29" y="2" width="4" height="4" fill="#F08EC8"/>
+        <rect x="30" y="0" width="2" height="8" fill="#FFD6EE"/>
+        <rect x="27" y="3" width="8" height="2" fill="#FFD6EE"/>
+        <rect x="6" y="14" width="24" height="30" fill="#2A2E66"/>
+        <rect x="34" y="14" width="24" height="30" fill="#2A2E66"/>
+        <rect x="10" y="10" width="20" height="30" fill="#7C85D6"/>
+        <rect x="34" y="10" width="20" height="30" fill="#9FA7EB"/>
+        <rect x="13" y="13" width="15" height="24" fill="#1D2047"/>
+        <rect x="36" y="13" width="15" height="24" fill="#1D2047"/>
+        <rect x="16" y="17" width="9" height="3" fill="#B89BFF"/>
+        <rect x="16" y="23" width="9" height="3" fill="#74CCFF"/>
+        <rect x="16" y="29" width="6" height="3" fill="#F08EC8"/>
+        <rect x="39" y="17" width="9" height="3" fill="#F08EC8"/>
+        <rect x="39" y="23" width="9" height="3" fill="#B89BFF"/>
+        <rect x="39" y="29" width="7" height="3" fill="#74CCFF"/>
+        <rect x="30" y="12" width="4" height="32" fill="#F08EC8"/>
+        <rect x="6" y="44" width="52" height="4" fill="#5A61A8"/>
+      </svg>
+      <div class="brand-title">
+        Media<br />
+        Insight<br />
+        Wiki<span class="ver-badge">2.0</span>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-item" id="nav-home" onclick="switchView('lab', true)">
+        <span class="nav-icon">🏠</span>
+        <span>首頁</span>
+      </button>
+      <button class="nav-item" id="nav-library" onclick="switchView('library')">
+        <span class="nav-icon">📖</span>
+        <span>傳播理論</span>
+        <span class="count-pill" id="kbCountBadge">8</span>
+      </button>
+      <button class="nav-item" id="nav-cases" onclick="switchView('cases')">
+        <span class="nav-icon">🔍</span>
+        <span>媒體案例</span>
+      </button>
+      <button class="nav-item active" id="nav-lab" onclick="switchView('lab')">
+        <span class="nav-icon">🤖</span>
+        <span>AI 分析工具</span>
+        <span class="new-pill">NEW</span>
+      </button>
+      <button class="nav-item" id="nav-about" onclick="switchView('about')">
+        <span class="nav-icon">ⓘ</span>
+        <span>關於我們</span>
+      </button>
+      <a class="nav-item" href="https://chunnnnray.github.io/media-insight-wiki/" target="_blank" rel="noopener">
+        <span class="nav-icon">↗</span>
+        <span>原版 Wiki</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <!-- 像素城市塔樓剪影 -->
+      <svg class="sidebar-city-art" viewBox="0 0 200 84" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect x="14" y="42" width="22" height="42" fill="#232652"/>
+        <rect x="19" y="48" width="4" height="4" fill="#F08EC8"/>
+        <rect x="27" y="56" width="4" height="4" fill="#74CCFF"/>
+        <rect x="44" y="28" width="28" height="56" fill="#292D60"/>
+        <rect x="52" y="18" width="12" height="10" fill="#292D60"/>
+        <rect x="57" y="6" width="2" height="12" fill="#B89BFF"/>
+        <rect x="50" y="36" width="4" height="4" fill="#FFE082"/>
+        <rect x="60" y="36" width="4" height="4" fill="#74CCFF"/>
+        <rect x="50" y="46" width="4" height="4" fill="#F08EC8"/>
+        <rect x="60" y="56" width="4" height="4" fill="#FFE082"/>
+        <rect x="82" y="50" width="24" height="34" fill="#1F224A"/>
+        <rect x="114" y="34" width="32" height="50" fill="#262A59"/>
+        <rect x="126" y="20" width="8" height="14" fill="#323774"/>
+        <rect x="129" y="8" width="2" height="12" fill="#F08EC8"/>
+        <rect x="120" y="42" width="4" height="4" fill="#74CCFF"/>
+        <rect x="132" y="42" width="4" height="4" fill="#F08EC8"/>
+        <rect x="120" y="54" width="4" height="4" fill="#FFE082"/>
+        <rect x="154" y="46" width="28" height="38" fill="#1E2146"/>
+        <rect x="164" y="54" width="4" height="4" fill="#74CCFF"/>
+      </svg>
+
+      <div class="status-box">
+        <span class="status-dot warn" id="apiStatusDot"></span>
+        <span id="apiStatusText">檢查後端連線中…</span>
+      </div>
+      <button class="api-config-btn" onclick="openApiModal()">⚙️ 設定 Cloudflare Worker</button>
+      <div class="nccu-mark">NCCU<br />Communication</div>
+    </div>
+  </aside>
+
+  <!-- ================= 右側主區域 ================= -->
+  <main class="main-area">
+    <!-- 像素暮色城市 Hero Banner（純向量像素畫，無外部圖檔依賴） -->
+    <header class="hero-banner">
+      <svg class="hero-svg-bg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#222556"/>
+            <stop offset="42%" stop-color="#5B4D8E"/>
+            <stop offset="78%" stop-color="#BA7AB8"/>
+            <stop offset="100%" stop-color="#EBA3C9"/>
+          </linearGradient>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#DCE4FF" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#9BA8F2" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#9BA8F2" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="320" fill="url(#skyGrad)"/>
+
+        <!-- 星星點綴 -->
+        <rect x="110" y="34" width="4" height="4" fill="#FFE4F5"/>
+        <rect x="260" y="24" width="3" height="3" fill="#BFE7FF"/>
+        <rect x="420" y="40" width="4" height="4" fill="#FFFFFF"/>
+        <rect x="760" y="28" width="4" height="4" fill="#FFE4F5"/>
+        <rect x="860" y="54" width="3" height="3" fill="#BFE7FF"/>
+        <rect x="1130" y="36" width="4" height="4" fill="#FFFFFF"/>
+
+        <!-- 右側發光大月球 -->
+        <circle cx="965" cy="112" r="92" fill="url(#moonGlow)"/>
+        <circle cx="965" cy="112" r="56" fill="#B8C4F8" opacity="0.88"/>
+        <rect x="938" y="88" width="16" height="12" fill="#9AA8E6" opacity="0.7"/>
+        <rect x="976" y="114" width="22" height="14" fill="#9AA8E6" opacity="0.65"/>
+        <rect x="948" y="130" width="14" height="10" fill="#9AA8E6" opacity="0.55"/>
+
+        <!-- 左側像素夢幻粉紫雲朵 -->
+        <g opacity="0.88">
+          <rect x="0" y="54" width="140" height="24" fill="#E39BCE"/>
+          <rect x="20" y="36" width="90" height="22" fill="#F2B3DA"/>
+          <rect x="90" y="70" width="150" height="26" fill="#C987C4"/>
+          <rect x="150" y="90" width="160" height="24" fill="#DF99CC"/>
+          <rect x="230" y="112" width="140" height="22" fill="#B67AC0"/>
+          <rect x="0" y="96" width="210" height="34" fill="#9F6DB8"/>
+          <rect x="820" y="136" width="180" height="20" fill="#E5A2CD" opacity="0.7"/>
+          <rect x="920" y="152" width="280" height="22" fill="#C584C2" opacity="0.72"/>
+        </g>
+
+        <!-- 遠景像素高樓剪影 -->
+        <g fill="#3E3B78" opacity="0.85">
+          <rect x="40" y="148" width="38" height="172"/>
+          <rect x="90" y="170" width="46" height="150"/>
+          <rect x="240" y="164" width="42" height="156"/>
+          <rect x="310" y="182" width="54" height="138"/>
+          <rect x="440" y="190" width="44" height="130"/>
+          <rect x="520" y="176" width="52" height="144"/>
+          <rect x="610" y="194" width="48" height="126"/>
+          <rect x="690" y="168" width="46" height="152"/>
+          <rect x="760" y="150" width="58" height="170"/>
+          <rect x="835" y="178" width="44" height="142"/>
+          <rect x="910" y="128" width="56" height="192"/>
+          <rect x="985" y="140" width="64" height="180"/>
+          <rect x="1065" y="112" width="54" height="208"/>
+          <rect x="1130" y="154" width="70" height="166"/>
+        </g>
+
+        <!-- 近景深色像素大樓與霓虹燈窗 -->
+        <g fill="#232250">
+          <rect x="0" y="180" width="74" height="140"/>
+          <rect x="82" y="196" width="56" height="124"/>
+          <rect x="780" y="182" width="52" height="138"/>
+          <rect x="854" y="166" width="64" height="154"/>
+          <rect x="940" y="148" width="58" height="172"/>
+          <rect x="966" y="114" width="6" height="34"/>
+          <rect x="1020" y="124" width="62" height="196"/>
+          <rect x="1048" y="88" width="6" height="36"/>
+          <rect x="1096" y="162" width="104" height="158"/>
+        </g>
+
+        <!-- 建築物發光像素窗戶 -->
+        <g>
+          <rect x="868" y="180" width="6" height="8" fill="#F08EC8"/>
+          <rect x="882" y="180" width="6" height="8" fill="#74CCFF"/>
+          <rect x="868" y="198" width="6" height="8" fill="#FFE082"/>
+          <rect x="896" y="198" width="6" height="8" fill="#74CCFF"/>
+          <rect x="952" y="162" width="6" height="8" fill="#74CCFF"/>
+          <rect x="968" y="162" width="6" height="8" fill="#F08EC8"/>
+          <rect x="952" y="180" width="6" height="8" fill="#FFE082"/>
+          <rect x="982" y="198" width="6" height="8" fill="#F08EC8"/>
+          <rect x="1032" y="140" width="6" height="8" fill="#FFE082"/>
+          <rect x="1048" y="140" width="6" height="8" fill="#74CCFF"/>
+          <rect x="1062" y="156" width="6" height="8" fill="#F08EC8"/>
+          <rect x="1032" y="172" width="6" height="8" fill="#74CCFF"/>
+          <rect x="1048" y="188" width="6" height="8" fill="#FFE082"/>
+          <rect x="1116" y="178" width="6" height="8" fill="#F08EC8"/>
+          <rect x="1134" y="178" width="6" height="8" fill="#74CCFF"/>
+          <rect x="1152" y="194" width="6" height="8" fill="#FFE082"/>
+        </g>
+
+        <!-- 左側前景斜角屋頂與眺望城市的像素黑貓 -->
+        <polygon points="0,168 480,262 480,320 0,320" fill="#181A3A"/>
+        <polygon points="0,164 480,258 480,266 0,172" fill="#3B427E"/>
+        <!-- 像素貓咪剪影（坐於左側屋頂眺望城市） -->
+        <g transform="translate(154, 118)">
+          <!-- 耳朵 -->
+          <rect x="10" y="0" width="6" height="8" fill="#171936"/>
+          <rect x="24" y="0" width="6" height="8" fill="#171936"/>
+          <rect x="12" y="2" width="2" height="4" fill="#F08EC8"/>
+          <rect x="26" y="2" width="2" height="4" fill="#F08EC8"/>
+          <!-- 頭部 -->
+          <rect x="8" y="6" width="24" height="18" fill="#171936"/>
+          <rect x="28" y="10" width="4" height="10" fill="#2A2E5E"/>
+          <!-- 頸部與粉紅小領巾亮點 -->
+          <rect x="10" y="24" width="20" height="4" fill="#F08EC8"/>
+          <!-- 身體 -->
+          <rect x="4" y="28" width="28" height="32" fill="#171936"/>
+          <rect x="2" y="40" width="32" height="26" fill="#171936"/>
+          <rect x="26" y="32" width="6" height="24" fill="#262A59"/>
+          <!-- 翹起的尾巴 -->
+          <rect x="34" y="54" width="10" height="6" fill="#171936"/>
+          <rect x="42" y="42" width="6" height="16" fill="#171936"/>
+          <rect x="46" y="34" width="6" height="10" fill="#262A59"/>
+        </g>
+      </svg>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-top-row">
+        <div class="search-shell">
+          <input
+            type="text"
+            id="globalSearchInput"
+            class="search-input"
+            placeholder="搜尋傳播理論、案例或關鍵字..."
+          />
+          <button class="search-btn" onclick="runGlobalSearch()" title="搜尋知識庫">🔍</button>
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="hero-main-title">
+          <span>Media Insight Wiki 2.0</span>
+          <span class="hero-sparkle">✦</span>
+        </div>
+        <div class="hero-sub-bar">
+          <span class="hero-slashes">////</span>AI 媒體觀察研究室<span class="hero-slashes">////</span>
+        </div>
+        <p class="hero-tagline">從傳播知識出發，探索媒體現象的更多可能</p>
+      </div>
+    </header>
+
+    <!-- ================= 主內容區 ================= -->
+    <div class="content-wrap">
+      <!-- ==================== 視圖一：AI 分析工具（首頁） ==================== -->
+      <section id="view-lab" class="page-view active">
+        <div class="cyber-frame">
+          <div class="cyber-frame-inner">
+            <div class="tool-head">
+              <div>
+                <h2 class="section-title"><span class="star-accent">✦</span> AI 媒體分析工具</h2>
+                <p class="tool-desc">貼上任何新聞、影評或社群文案，由輕量 RAG 檢索 Wiki 理論庫並產生深度分析！</p>
+              </div>
+              <div class="demo-chips-row">
+                <button class="demo-chip" onclick="loadPreset('movie')">🎬 電影影評</button>
+                <button class="demo-chip" onclick="loadPreset('news')">📰 交通新聞</button>
+                <button class="demo-chip" onclick="loadPreset('ad')">🛍️ 輕奢文案</button>
+                <button class="demo-chip" onclick="loadPreset('ai_grief')">🤖 AI 復活報導</button>
+              </div>
+            </div>
+
+            <div class="tool-grid">
+              <div class="textarea-wrap">
+                <textarea
+                  id="mediaTextInput"
+                  class="media-textarea"
+                  maxlength="4000"
+                  placeholder="例如：這則新聞如何呈現特定的社會議題？&#10;或直接貼上你想分析的文章、影評、社群貼文、廣告文案，也可以點擊上方快速範例一鍵載入…"
+                ></textarea>
+                <span class="char-counter" id="charCount">0 / 2000</span>
+              </div>
+
+              <div class="tool-side-col">
+                <!-- 像素全息資料面板裝飾圖 -->
+                <svg class="holo-art" viewBox="0 0 190 108" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                  <!-- 後方浮動小視窗 -->
+                  <rect x="64" y="6" width="84" height="50" fill="#23285C" stroke="#74CCFF" stroke-width="2"/>
+                  <rect x="64" y="6" width="84" height="11" fill="#3B428C"/>
+                  <rect x="70" y="10" width="4" height="4" fill="#F08EC8"/>
+                  <rect x="78" y="10" width="4" height="4" fill="#74CCFF"/>
+                  <rect x="74" y="25" width="48" height="4" fill="#9AA5EA"/>
+                  <rect x="74" y="34" width="60" height="4" fill="#74CCFF"/>
+                  <rect x="74" y="43" width="38" height="4" fill="#F08EC8"/>
+                  <!-- 左下文字卡片 -->
+                  <rect x="18" y="44" width="76" height="48" fill="#1A1E47" stroke="#B89BFF" stroke-width="2"/>
+                  <rect x="26" y="54" width="22" height="16" fill="#2E3572"/>
+                  <rect x="54" y="56" width="30" height="4" fill="#F08EC8"/>
+                  <rect x="54" y="64" width="24" height="4" fill="#9AA5EA"/>
+                  <rect x="26" y="76" width="58" height="4" fill="#74CCFF"/>
+                  <!-- 右下長條圖視窗 -->
+                  <rect x="102" y="40" width="74" height="54" fill="#1C204C" stroke="#F08EC8" stroke-width="2"/>
+                  <rect x="114" y="74" width="8" height="12" fill="#74CCFF"/>
+                  <rect x="128" y="64" width="8" height="22" fill="#B89BFF"/>
+                  <rect x="142" y="56" width="8" height="30" fill="#F08EC8"/>
+                  <rect x="156" y="48" width="8" height="38" fill="#74CCFF"/>
+                  <!-- 星星閃光 -->
+                  <rect x="10" y="24" width="4" height="4" fill="#F08EC8"/>
+                  <rect x="166" y="18" width="4" height="4" fill="#74CCFF"/>
+                  <rect x="44" y="18" width="3" height="3" fill="#FFFFFF"/>
+                </svg>
+
+                <button class="btn-analyze" id="analyzeBtn" onclick="runAnalysis()">
+                  <span>✦ 開始分析 →</span>
+                </button>
+                <button class="sub-action-link" onclick="clearInput()">清除文字內容</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="alertBar" class="alert-bar"></div>
+
+        <div id="loadingPanel" class="loading-panel">
+          <div class="loading-row">
+            <span class="pixel-spinner"></span>
+            <span id="loadingStepText">Step 1／2：前端 JavaScript 正在檢索 theories.json 知識庫…</span>
+          </div>
+          <div class="skel" style="width: 92%;"></div>
+          <div class="skel" style="width: 74%;"></div>
+          <div class="skel" style="width: 86%;"></div>
+        </div>
+
+        <!-- 分析結果展開區 -->
+        <div id="resultsSection" class="results-section">
+          <div class="result-tabs">
+            <button class="res-tab-btn active" data-rtab="overview" onclick="switchResultTab('overview')">
+              <span>01 // 分析總覽</span>
+            </button>
+            <button class="res-tab-btn" data-rtab="matched" onclick="switchResultTab('matched')">
+              <span>02 // 推薦理論</span>
+              <span class="tag pink" id="matchedCountTag">0</span>
+            </button>
+            <button class="res-tab-btn" data-rtab="trace" onclick="switchResultTab('trace')">
+              <span>03 // RAG 檢索紀錄 Trace</span>
+            </button>
+          </div>
+
+          <!-- 分頁 1：分析總覽 -->
+          <div id="rtab-overview" class="res-panel active">
+            <div class="summary-banner">
+              <div class="badge-row">
+                <span class="tag pink" id="resTextType">媒體文本</span>
+                <span class="tag cyan" id="resModelTag">Groq AI</span>
+                <span class="tag mint" id="resRagModeTag">JS 雙層關鍵字檢索</span>
+              </div>
+              <p class="summary-text" id="resSummary"></p>
+            </div>
+
+            <div class="sub-heading">
+              <span class="star-accent">✦</span>
+              <span>推薦應用的 Wiki 傳播理論</span>
+            </div>
+            <div class="theory-grid" id="overviewTheoryGrid"></div>
+
+            <div class="sub-heading">
+              <span class="star-accent">✦</span>
+              <span>文本權力與視角深度檢視</span>
+            </div>
+            <div class="deep-two-col">
+              <div class="deep-box">
+                <h4>👁️ 主導視角與被賦予的權力</h4>
+                <p id="resDominant"></p>
+              </div>
+              <div class="deep-box">
+                <h4>🔇 可能被忽略的聲音與脈絡</h4>
+                <p id="resMissing"></p>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span class="star-accent">✦</span>
+              <span>延伸批判思考提問（點擊直接追問）</span>
+            </div>
+            <div class="q-list" id="resCriticalQuestions"></div>
+          </div>
+
+          <!-- 分頁 2：推薦理論詳情 -->
+          <div id="rtab-matched" class="res-panel">
+            <div class="theory-grid" id="matchedTheoryGrid"></div>
+          </div>
+
+          <!-- 分頁 3：RAG 檢索紀錄 -->
+          <div id="rtab-trace" class="res-panel">
+            <div class="summary-banner" style="border-left-color: var(--cyan); border-color: rgba(116,204,255,0.35);">
+              <div class="badge-row">
+                <span class="tag cyan">Hybrid 輕量 RAG 檢索機制說明</span>
+              </div>
+              <p class="summary-text" style="font-size: 13.5px;">
+                前端 JavaScript 先比對 <code>theories.json</code> 的雙層索引（<strong>核心專有名詞 ×3 分</strong>、<strong>文本線索詞 ×1 分</strong>），挑選高分候選理論交給 Cloudflare Workers 代理呼叫 Groq API；若字面命中偏低，則自動提供完整 Wiki 目錄進行白名單語意補位。
+              </p>
+            </div>
+            <div id="traceTableWrap"></div>
+          </div>
+
+          <!-- 延伸追問對話視窗（延續本次分析脈絡） -->
+          <div class="chat-card" id="chatCard">
+            <div class="chat-card-head">
+              <div>
+                <h3 class="section-title" style="font-size: 16px;">
+                  <span class="star-accent">✦</span> 與分析結果深入對話
+                </h3>
+                <div class="chat-context-meta" id="chatContextMeta">脈絡理論：載入中…</div>
+              </div>
+              <button class="ghost-btn" onclick="resetChat()">↺ 重設對話</button>
+            </div>
+
+            <div class="chat-stream" id="chatStream"></div>
+            <div class="quick-followups" id="quickFollowups"></div>
+
+            <div class="chat-input-bar">
+              <textarea
+                id="chatInput"
+                class="chat-input"
+                rows="1"
+                placeholder="輸入追問，例如：如果改用東方主義或沉默螺旋的角度分析，會有什麼不同？"
+              ></textarea>
+              <button class="chat-send" id="chatSendBtn" onclick="sendFollowUp()">送出 ↑</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部：✦ 探索更多（完全對應附圖三張卡片） -->
+        <div class="explore-head">
+          <h2 class="section-title"><span class="star-accent">✦</span> 探索更多</h2>
+        </div>
+        <div class="explore-grid">
+          <button class="explore-card" onclick="switchView('library')">
+            <svg class="explore-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <rect x="6" y="14" width="21" height="30" fill="#2A2F68"/>
+              <rect x="29" y="14" width="21" height="30" fill="#2A2F68"/>
+              <rect x="10" y="10" width="17" height="30" fill="#9FA7EB"/>
+              <rect x="29" y="10" width="17" height="30" fill="#B9C0F7"/>
+              <rect x="13" y="14" width="11" height="22" fill="#1C204A"/>
+              <rect x="32" y="14" width="11" height="22" fill="#1C204A"/>
+              <rect x="15" y="18" width="7" height="3" fill="#74CCFF"/>
+              <rect x="15" y="24" width="7" height="3" fill="#F08EC8"/>
+              <rect x="34" y="18" width="7" height="3" fill="#F08EC8"/>
+              <rect x="34" y="24" width="7" height="3" fill="#74CCFF"/>
+              <rect x="26" y="12" width="4" height="32" fill="#F08EC8"/>
+            </svg>
+            <div class="explore-info">
+              <h3>傳播理論知識庫</h3>
+              <p>認識理論，理解媒體</p>
+            </div>
+            <span class="explore-arrow">›</span>
+          </button>
+
+          <button class="explore-card" onclick="switchView('cases')">
+            <svg class="explore-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <rect x="8" y="10" width="40" height="36" fill="#262B5E" stroke="#74CCFF" stroke-width="2"/>
+              <rect x="12" y="14" width="32" height="8" fill="#151838"/>
+              <rect x="16" y="16" width="24" height="4" fill="#F08EC8"/>
+              <rect x="12" y="26" width="14" height="14" fill="#3B428A"/>
+              <rect x="30" y="26" width="14" height="4" fill="#B8C2F8"/>
+              <rect x="30" y="33" width="14" height="3" fill="#74CCFF"/>
+              <rect x="30" y="39" width="10" height="3" fill="#9FA7EB"/>
+            </svg>
+            <div class="explore-info">
+              <h3>媒體案例分析</h3>
+              <p>解析現象，連結理論</p>
+            </div>
+            <span class="explore-arrow">›</span>
+          </button>
+
+          <button class="explore-card" onclick="switchView('about')">
+            <svg class="explore-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <circle cx="28" cy="28" r="14" fill="#6F8BE8"/>
+              <rect x="20" y="20" width="10" height="6" fill="#98B5FF"/>
+              <rect x="28" y="30" width="10" height="6" fill="#4B5FB8"/>
+              <path d="M8 34 C16 40, 40 24, 48 18" stroke="#F08EC8" stroke-width="4" fill="none"/>
+              <rect x="42" y="10" width="4" height="4" fill="#FFE4F5"/>
+              <rect x="10" y="14" width="3" height="3" fill="#74CCFF"/>
+            </svg>
+            <div class="explore-info">
+              <h3>關於本專案</h3>
+              <p>專案理念與開發故事</p>
+            </div>
+            <span class="explore-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 視圖二：傳播理論知識庫 ==================== -->
+      <section id="view-library" class="page-view">
+        <div class="page-header-bar">
+          <div>
+            <h2 class="section-title"><span class="star-accent">✦</span> 傳播理論知識庫</h2>
+            <p class="tool-desc" id="libraryMetaDesc">讀取自本站 theories.json，作為 AI 媒體分析室之唯一 RAG 理論白名單。</p>
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="filterLibrary('all', this)">全部條目</button>
+            <button class="filter-pill" onclick="filterLibrary('傳播理論', this)">傳播理論</button>
+            <button class="filter-pill" onclick="filterLibrary('媒體議題', this)">媒體議題</button>
+          </div>
+        </div>
+        <div class="theory-grid" id="libraryGrid"></div>
+      </section>
+
+      <!-- ==================== 視圖三：媒體案例分析 ==================== -->
+      <section id="view-cases" class="page-view">
+        <div class="page-header-bar">
+          <div>
+            <h2 class="section-title"><span class="star-accent">✦</span> 精選媒體案例實測庫</h2>
+            <p class="tool-desc">涵蓋電影評論、時事新聞、社群廣告與台灣 AI 議題，點擊任一案例即可直接載入 AI 分析工具測試。</p>
+          </div>
+          <button class="ghost-btn" onclick="switchView('lab')">← 返回 AI 分析工具</button>
+        </div>
+        <div class="theory-grid" id="casesGrid"></div>
+      </section>
+
+      <!-- ==================== 視圖四：關於本專案 ==================== -->
+      <section id="view-about" class="page-view">
+        <div class="page-header-bar">
+          <div>
+            <h2 class="section-title"><span class="star-accent">✦</span> 關於 Media Insight Wiki 2.0</h2>
+            <p class="tool-desc">從靜態知識查詢進化為結合簡化版 RAG 與多輪追問的互動式媒體觀察研究室。</p>
+          </div>
+          <button class="ghost-btn" onclick="switchView('lab')">← 返回 AI 分析工具</button>
+        </div>
+
+        <div class="summary-banner">
+          <div class="badge-row">
+            <span class="tag pink">政大傳播碩士班期末專案</span>
+            <span class="tag cyan">GitHub Pages × Cloudflare Workers × Groq API</span>
+          </div>
+          <p class="summary-text">
+            本專案旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者貼上新聞報導、電影評論或廣告文案後，前端 JavaScript 先對 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="deep-box">
+            <h4>⚙️ 系統技術架構</h4>
+            <p>
+              • 前端介面與部署：HTML／CSS／JavaScript + GitHub Pages<br />
+              • 結構化知識庫：<code>theories.json</code>（核心詞 ×3 ＋ 線索詞 ×1 雙層索引）<br />
+              • API 代理與金鑰保護：Cloudflare Workers（加密儲存 <code>GROQ_API_KEY</code> Secret）<br />
+              • 生成式 AI 模型：Groq API（結構化 JSON 分析 ＋ 多輪對話）
+            </p>
+          </div>
+          <div class="deep-box">
+            <h4>✨ 2.0 版本核心突破</h4>
+            <p>
+              • Hybrid 輕量 RAG：字面命中偏低時自動啟用 Wiki 白名單語意補位，避免幻覺。<br />
+              • RAG 過程完全透明：提供 <code>Trace</code> 計分表，清楚檢視每一篇理論的命中線索。<br />
+              • 動態切換理論追問：追問中提及新理論名稱時，自動補載 Wiki 定義進行跨理論比較。
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ================= Cloudflare API 設定 Modal ================= -->
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>⚙️ Cloudflare Worker API 連線設定</h3>
+      <button class="modal-close" onclick="closeApiModal()">×</button>
+    </div>
+    <label for="apiEndpointInput" style="font-size: 13px; color: var(--ink-sub);">Cloudflare Worker 網址（.workers.dev）</label>
+    <input
+      type="url"
+      id="apiEndpointInput"
+      class="modal-input"
+      placeholder="https://https://media-insight-api.aa4561300.workers.dev/"
+    />
+    <p style="font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;">
+      此設定會暫存在瀏覽器 <code>localStorage</code> 方便即時測試。正式繳交前，也請將同一個網址貼進 <code>lab.html</code> 程式碼頂端的 <code>DEFAULT_API_ENDPOINT</code>，讓老師與助教一開啟網頁即可免設定直接使用。
+    </p>
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button class="ghost-btn" onclick="closeApiModal()">取消</button>
+      <button class="btn-analyze" style="width: auto; padding: 9px 18px; font-size: 13px;" onclick="saveApiEndpoint()">儲存並測試連線</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 理論詳情筆記 Modal ================= -->
+<div class="modal-backdrop" id="theoryModal">
+  <div class="modal-card" id="theoryModalBody"></div>
+</div>
+
+<script>
+  // =========================================================================
+  // ★ 部署前請把下方網址換成你剛驗證成功的 Cloudflare Worker 網址 ★
+  // 例如：const DEFAULT_API_ENDPOINT = "https://media-insight-api.你的帳號.workers.dev";
+  // =========================================================================
+  const DEFAULT_API_ENDPOINT = "https://media-insight-api.aa4561300.workers.dev/";
+
+  const FALLBACK_THEORIES = [
+    {
+      id: "framing-theory",
+      title: "框架理論",
+      en_title: "Framing Theory",
+      category: "傳播理論",
+      scholar: "Erving Goffman / Robert Entman",
+      summary: "媒體透過「選擇」與「凸顯」事件的特定面向，定義問題、歸因責任與暗示解方，同時忽略其他脈絡，進而影響閱聽人對議題的理解。",
+      analytical_questions: [
+        "文本選擇了哪一個切入角度或情緒標籤來定義這件事？",
+        "哪些人物或立場被放進聚光燈下，又有哪些聲音被省略？",
+        "標題與形容詞如何暗示讀者的責任歸屬或價值判斷？"
+      ],
+      core_keywords: ["框架理論", "框架", "Framing", "Entman", "新聞框架", "凸顯", "詮釋架構"],
+      cue_keywords: ["角度", "標題", "片面", "強調", "忽略", "歸咎", "形容", "包裝", "帶風向", "單一觀點", "爭議", "報導", "新聞"],
+      taiwan_case: "台灣重大交通或社會事件報導中，媒體常透過『個人疏失』或『制度缺陷』不同框架，引導公眾產生截然不同的究責方向。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "orientalism",
+      title: "東方主義",
+      en_title: "Orientalism",
+      category: "傳播理論",
+      scholar: "Edward Said",
+      summary: "西方文化與媒體長期以自身為理性、現代的中心，將東方建構為神祕、落後、被動或充滿異國情調的「他者」，藉此正當化文化與權力的不對等。",
+      analytical_questions: [
+        "文本如何描繪西方與亞洲／東方角色的性格與能動性？",
+        "誰掌握敘事主導權與拯救者位置，誰被放在陪襯或奇觀位置？",
+        "是否反覆使用神祕、武術、古老傳統等單一文化刻板印象？"
+      ],
+      core_keywords: ["東方主義", "Orientalism", "薩依德", "Said", "他者", "異國情調", "後殖民"],
+      cue_keywords: ["好萊塢", "西方", "亞洲", "東方", "白人", "救世主", "英雄", "神祕", "古老", "武術", "配角", "陪襯", "刻板印象", "電影", "影評"],
+      taiwan_case: "好萊塢動作片或國際媒體報導台灣與亞洲城市時，常以霓虹夜市、神祕儀式作為背景符號，卻鮮少賦予在地角色複雜的敘事主體性。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "media-representation",
+      title: "媒體再現與刻板印象",
+      en_title: "Media Representation",
+      category: "傳播理論",
+      scholar: "Stuart Hall",
+      summary: "媒體並非像鏡子般直接反映現實，而是透過符號、影像與語言主動『建構』特定族群、性別與階級的意義，長期重複便形成難以鬆動的刻板印象。",
+      analytical_questions: [
+        "文本賦予不同性別、族群或職業角色什麼樣的固定形象？",
+        "這些描繪強化了既有社會偏見，還是提供了多元反轉的再現？",
+        "誰擁有發言權來定義這個群體的樣貌？"
+      ],
+      core_keywords: ["媒體再現", "再現", "Representation", "Stuart Hall", "霍爾", "刻板印象", "符號建構"],
+      cue_keywords: ["角色", "形象", "女性", "男性", "族群", "少數", "弱勢", "標籤", "描繪", "主導權", "陪襯", "性別", "廣告", "影評", "偏見"],
+      taiwan_case: "台灣早期家事與保健食品廣告常將照顧者預設為女性形象，近年部分品牌開始透過多元家庭與男性育兒再現打破單一性別框架。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "agenda-setting",
+      title: "議程設定理論",
+      en_title: "Agenda-Setting Theory",
+      category: "傳播理論",
+      scholar: "Maxwell McCombs & Donald Shaw",
+      summary: "媒體未必能決定人們『怎麼想』，卻非常擅長透過版面篇幅、頭條位置與重複曝光，決定人們『去想哪些事』，將媒體議程轉化為公眾議程。",
+      analytical_questions: [
+        "文本透過何種曝光強度或緊迫感，讓這個議題看起來比其他事更重要？",
+        "有哪些結構性議題可能因為版面排擠而被推到公眾視野之外？",
+        "高頻率討論是否進一步引導了公眾對該議題屬性的評價？"
+      ],
+      core_keywords: ["議程設定", "Agenda-Setting", "McCombs", "Shaw", "公眾議程", "媒體議程", "顯著性"],
+      cue_keywords: ["頭條", "焦點", "熱搜", "洗版", "關注", "版面", "連日", "議題", "重要", "輿論", "排擠", "討論度", "新聞"],
+      taiwan_case: "台灣電視新聞與社群熱搜常連續多日聚焦單一娛樂或行車糾紛，使原本同步進行的政策修法或公共預算議題失去公眾能見度。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "spiral-of-silence",
+      title: "沉默螺旋理論",
+      en_title: "Spiral of Silence",
+      category: "傳播理論",
+      scholar: "Elisabeth Noelle-Neumann",
+      summary: "人們因害怕在群體中遭到孤立，會持續偵測周遭的『意見氣候』；當感覺自己屬於少數派時便傾向保持沉默，使看似多數的聲音更加放大，形成螺旋效應。",
+      analytical_questions: [
+        "文本或留言區是否營造出『大家都這樣想』的壓倒性意見氣候？",
+        "反對意見是否面臨貼標籤、出征或道德施壓，導致不同立場者不敢發聲？",
+        "看似一致的輿論，究竟是真實多數，還是沉默螺旋下的放大結果？"
+      ],
+      core_keywords: ["沉默螺旋", "Spiral of Silence", "意見氣候", "孤立恐懼", "多數意見", "從眾"],
+      cue_keywords: ["不敢說", "風向", "出征", "炎上", "留言區", "一面倒", "公審", "少數", "閉嘴", "孤立", "主流", "社群", "網紅", "抵制"],
+      taiwan_case: "台灣社群平台發生公關或網紅爭議時，強烈的單一風向常讓持中立或異議的網友選擇潛水，進一步強化輿論一面倒的錯覺。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "echo-chamber-filter-bubble",
+      title: "演算法推薦與同溫層效應",
+      en_title: "Algorithmic Recommendation & Echo Chambers",
+      category: "媒體議題",
+      scholar: "Eli Pariser / Cass Sunstein",
+      summary: "社群平台依據互動率與停留時間個人化推播內容，使使用者反覆接觸強化既有立場的資訊，進而加劇資訊繭房、極化對立與跨群體對話困難。",
+      analytical_questions: [
+        "這則內容是否刻意設計了高情緒喚起以博取演算法互動？",
+        "文本預設的目標讀者是否局限於特定同溫層，並將外部群體簡化為敵對立場？",
+        "平台推播機制如何放大了這段內容的擴散速度？"
+      ],
+      core_keywords: ["同溫層", "回音室", "過濾氣泡", "Echo Chamber", "Filter Bubble", "演算法", "資訊繭房", "極化"],
+      cue_keywords: ["推播", "流量", "演算法", "按讚", "分享", "轉發", "觸及", "社群", "極端", "對立", "貼文", "短影音", "脆", "Threads"],
+      taiwan_case: "台灣社群使用者在選舉或消費抵制議題中，常因演算法持續推播相似立場貼文，而對另一群人的真實想法感到陌生與震驚。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "consumerism-commodity-fetishism",
+      title: "消費文化與符號消費",
+      en_title: "Consumer Culture & Sign Consumption",
+      category: "傳播理論",
+      scholar: "Jean Baudrillard",
+      summary: "當代廣告與行銷不再只販售商品的實用功能，而是販售附加在商品上的身分認同、階級品味與情感幻想（符號價值），促使消費者透過購買建構理想自我。",
+      analytical_questions: [
+        "這則文案主要強調商品的實際功用，還是在販售某種理想生活與身分象徵？",
+        "文本如何製造匱乏感或焦慮，讓讀者覺得『擁有它才算成功／被愛』？",
+        "品牌把哪些抽象情感綁定在商品上？"
+      ],
+      core_keywords: ["符號消費", "布希亞", "Baudrillard", "消費文化", "擬像", "符號價值", "商品拜物教"],
+      cue_keywords: ["廣告", "文案", "限量", "質感", "高級", "輕奢", "犒賞", "值得擁有", "夢想", "品味", "生活風格", "網美", "業配", "團購", "品牌"],
+      taiwan_case: "台灣社群常見的精品開箱、質感生活選物與限定聯名行銷，往往將日常用品轉化為展現生活品味與社群認同的符號。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    },
+    {
+      id: "digital-afterlife-affordances",
+      title: "數位逝者、科技能供性與 AI 哀悼倫理",
+      en_title: "Digital Afterlife, Affordances & Generative Ghosts",
+      category: "媒體議題",
+      scholar: "Timothy Recuber / Morris & Brubaker / Hollanek & Nowaczyk-Basińska",
+      summary: "數位媒體的能供性讓逝者遺存轉化為『數位靈魂』並帶來現代『復魅』；生成式 AI 更催生可互動的『生成式幽靈』，在療癒陪伴之外引發雙向同意、死後尊嚴與二次死亡等倫理難題。",
+      analytical_questions: [
+        "這則 AI 復活或數位紀念案例採用『再現』還是『轉世』的擬人化隱喻？",
+        "是否同時尊重資料捐贈者（逝者）尊嚴與在世互動者的同意權？",
+        "商業化運作背後是否存在廣告置入、心理依賴或服務終止造成的二次死亡風險？"
+      ],
+      core_keywords: ["數位逝者", "數位靈魂", "生成式幽靈", "能供性", "復魅", "AI 復活", "哀悼倫理", "雙向同意", "二次死亡"],
+      cue_keywords: ["AI復活", "復活", "逝者", "哀悼", "悼念", "過世", "亡者", "紀念帳號", "虛擬化身", "語音重建", "深偽", "Deepfake", "包小柏", "豬哥亮"],
+      taiwan_case: "2025 年台灣出現豬哥亮 AI 登台與包小柏為已逝女兒及企業家重建 AI 虛擬形象等案例，引發社會對 AI 復活商業化與哀悼倫理的熱議。",
+      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
+    }
+  ];
+
+  const DEMO_CASES = [
+    {
+      key: "movie",
+      icon: "🎬",
+      title: "好萊塢動作片跨文化影評",
+      tags: ["東方主義", "媒體再現"],
+      text: "【影評】好萊塢最新動作大片《霓虹邊境》雖然主打跨文化合作，但敘事結構依舊相當熟悉：白人男主角身為失意的前特務，獨自踏入充斥紅燈籠與神祕古老武館的亞洲城市，只花了幾週訓練就超越當地練武數十年的師父，最終拯救整個街區免於黑幫威脅。片中幾位亞洲配角不是沉默寡言的武術導師，就是等待被拯救的溫順女性角色，幾乎沒有獨立的內心轉折，僅作為襯托西方英雄成長的異國背景。"
+    },
+    {
+      key: "news",
+      icon: "📰",
+      title: "鬧區交通擦撞與社群輿論新聞",
+      tags: ["框架理論", "沉默螺旋", "議程設定"],
+      text: "【即時新聞】鬧區路口昨夜再度發生汽機車擦撞意外，連日登上各大社群熱搜與新聞頭條。報導大篇幅聚焦於「年輕外送員疑似搶快、缺乏交通安全觀念」，並剪輯多位路人痛批外送族橫衝直撞的受訪畫面；留言區風向一面倒指責外送員，少數網友試圖提醒該路口長期缺乏左轉專用道與標線不清，卻立刻遭留言群起圍攻「別幫違規洗白」，後續幾乎無人再敢提出制度檢討。"
+    },
+    {
+      key: "ad",
+      icon: "🛍️",
+      title: "輕奢香氛品牌社群行銷文案",
+      tags: ["符號消費", "媒體再現"],
+      text: "【社群廣告文案】「給總是把世界扛在肩上的妳——今年秋天，妳值得一份真正屬於高級感生活的犒賞。」全新限量輕奢香氛系列，以巴黎左岸晨霧為靈感，只要在客廳點亮這顆香氛蠟燭，就能瞬間告別庸碌日常，展現懂生活的質感品味。許多質感部落客與網美開箱一致大推：「擁有它之後，連加班回家的疲憊都變得優雅！」限時預購中，慢一步就錯過成為理想自己的機會。"
+    },
+    {
+      key: "ai_grief",
+      icon: "🤖",
+      title: "台灣 AI 數位復活商業化報導",
+      tags: ["數位逝者", "AI 哀悼倫理"],
+      text: "【科技焦點】近年生成式 AI 讓「數位復活」走向商業化，台灣也陸續出現已故藝人透過 AI 影像與語音重返大型舞台、甚至有企業為過世創辦人打造 AI 虛擬化身出席典禮的案例。部分業者主打「只要上傳過世親人的語音與聊天紀錄，就能 24 小時以第一人稱與摯愛繼續對話」，宣稱能撫平喪親之痛；但學者也警告，若缺乏逝者生前同意或平台未來倒閉停服，可能對家屬造成更深層的「二次死亡」創傷。"
+    }
+  ];
+
+  const state = {
+    theories: [],
+    kbSource: "載入中",
+    apiEndpoint: "",
+    currentMediaText: "",
+    activeTheoriesForChat: [],
+    lastAnalysis: null,
+    chatHistory: [],
+    isAnalyzing: false,
+    isChatting: false,
+    libFilter: "all",
+    libSearch: ""
+  };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderLightMarkdown(text) {
+    const safe = escapeHtml(text);
+    const lines = safe.split(/\n/);
+    let html = "";
+    let inList = false;
+    for (const raw of lines) {
+      const line = raw.trim().replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      if (/^[-*•]\s+/.test(line)) {
+        if (!inList) { html += "<ul>"; inList = true; }
+        html += `<li>${line.replace(/^[-*•]\s+/, "")}</li>`;
+      } else {
+        if (inList) { html += "</ul>"; inList = false; }
+        if (line) html += `<p>${line}</p>`;
+      }
+    }
+    if (inList) html += "</ul>";
+    return html || `<p>${safe}</p>`;
+  }
+
+  function getSavedEndpoint() {
+    const saved = (localStorage.getItem("miw2_api_endpoint") || "").trim();
+    return (saved || DEFAULT_API_ENDPOINT).replace(/\/+$/, "");
+  }
+
+  function isPlaceholderEndpoint(url) {
+    return !url || url.includes("YOUR-WORKER-NAME") || !/^https?:\/\//i.test(url);
+  }
+
+  function showAlert(msg, type = "error") {
+    const bar = document.getElementById("alertBar");
+    bar.textContent = msg;
+    bar.className = `alert-bar show ${type}`;
+  }
+  function hideAlert() {
+    document.getElementById("alertBar").className = "alert-bar";
+  }
+
+  async function initApp() {
+    state.apiEndpoint = getSavedEndpoint();
+    document.getElementById("apiEndpointInput").value =
+      isPlaceholderEndpoint(state.apiEndpoint) ? "" : state.apiEndpoint;
+
+    try {
+      const res = await fetch("./theories.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error("空資料");
+      state.theories = data;
+      state.kbSource = `theories.json（${data.length} 篇）`;
+    } catch {
+      state.theories = FALLBACK_THEORIES;
+      state.kbSource = `內建備援知識庫（${FALLBACK_THEORIES.length} 篇）`;
+    }
+
+    document.getElementById("kbCountBadge").textContent = state.theories.length;
+    document.getElementById("libraryMetaDesc").textContent =
+      `目前載入來源：${state.kbSource}，作為 AI 媒體分析室之唯一 RAG 檢索白名單。`;
+    renderLibrary();
+    renderCases();
+
+    const ta = document.getElementById("mediaTextInput");
+    ta.addEventListener("input", () => {
+      document.getElementById("charCount").textContent = `${ta.value.length} / 2000`;
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendFollowUp();
+      }
+    });
+
+    document.getElementById("globalSearchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runGlobalSearch();
+      }
+    });
+
+    await checkBackendHealth();
+  }
+
+  async function checkBackendHealth() {
+    const dot = document.getElementById("apiStatusDot");
+    const txt = document.getElementById("apiStatusText");
+
+    if (isPlaceholderEndpoint(state.apiEndpoint)) {
+      dot.className = "status-dot warn";
+      txt.textContent = "尚未設定 Worker 網址";
+      return false;
+    }
+
+    dot.className = "status-dot warn";
+    txt.textContent = "連線驗證中…";
+    try {
+      const res = await fetch(state.apiEndpoint, { method: "GET" });
+      const data = await res.json();
+      if (res.ok && data.status === "ok" && data.hasApiKey) {
+        dot.className = "status-dot ok";
+        txt.textContent = "SYS: ONLINE [GROQ]";
+        return true;
+      } else if (res.ok && data.status === "ok" && !data.hasApiKey) {
+        dot.className = "status-dot err";
+        txt.textContent = "缺少 GROQ_API_KEY";
+        return false;
+      }
+      throw new Error("異常");
+    } catch {
+      dot.className = "status-dot err";
+      txt.textContent = "無法連線至 Worker";
+      return false;
+    }
+  }
+
+  /* ================= 雙層權重輕量 RAG 檢索 ================= */
+  function retrieveTheories(text, topK = 3) {
+    const lower = (text || "").toLowerCase();
+    const scored = state.theories.map((theory) => {
+      const matchedCore = [];
+      const matchedCue = [];
+      let score = 0;
+
+      for (const kw of theory.core_keywords || []) {
+        if (kw && lower.includes(kw.toLowerCase())) {
+          matchedCore.push(kw);
+          score += 3;
+        }
+      }
+      for (const kw of theory.cue_keywords || []) {
+        if (kw && lower.includes(kw.toLowerCase())) {
+          matchedCue.push(kw);
+          score += 1;
+        }
+      }
+
+      return {
+        theory,
+        score,
+        matchedCore,
+        matchedCue,
+        allMatched: [...matchedCore, ...matchedCue]
+      };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const positive = scored.filter((x) => x.score > 0);
+    const topItems = positive.slice(0, topK);
+    const needFallbackCatalog = topItems.length < topK || (topItems[0] && topItems[0].score < 2);
+    return { rankedAll: scored, topItems, needFallbackCatalog };
+  }
+
+  function detectMentionedTheories(question) {
+    const lowerQ = (question || "").toLowerCase();
+    const added = [];
+    for (const theory of state.theories) {
+      if (state.activeTheoriesForChat.some((t) => t.id === theory.id)) continue;
+      const triggers = [theory.title, theory.en_title, ...(theory.core_keywords || [])];
+      if (triggers.some((kw) => kw && lowerQ.includes(kw.toLowerCase()))) {
+        added.push(theory);
+      }
+    }
+    return added;
+  }
+
+  /* ================= 執行分析 ================= */
+  async function runAnalysis() {
+    if (state.isAnalyzing) return;
+    hideAlert();
+
+    const mediaText = document.getElementById("mediaTextInput").value.trim();
+    if (mediaText.length < 15) {
+      showAlert("請先輸入至少 15 個字的媒體文本，或點擊上方範例快速體驗。");
+      return;
+    }
+    if (isPlaceholderEndpoint(state.apiEndpoint)) {
+      showAlert("請先點擊左下角「⚙️ 設定 Cloudflare Worker」，填入你剛部署好的 .workers.dev 網址。");
+      openApiModal();
+      return;
+    }
+
+    state.isAnalyzing = true;
+    state.currentMediaText = mediaText;
+    const btn = document.getElementById("analyzeBtn");
+    btn.disabled = true;
+
+    const loader = document.getElementById("loadingPanel");
+    const stepText = document.getElementById("loadingStepText");
+    loader.classList.add("show");
+    stepText.textContent = "Step 1／2：前端 JavaScript 正在比對 theories.json 雙層關鍵字權重…";
+
+    const retrieval = retrieveTheories(mediaText, 3);
+    const retrievedPayload = retrieval.topItems.map((item) => ({
+      id: item.theory.id,
+      title: item.theory.title,
+      en_title: item.theory.en_title,
+      scholar: item.theory.scholar,
+      summary: item.theory.summary,
+      analytical_questions: item.theory.analytical_questions,
+      taiwan_case: item.theory.taiwan_case,
+      rag_score: item.score,
+      matched_keywords: item.allMatched
+    }));
+
+    const catalogPayload = state.theories.map((t) => ({
+      id: t.id,
+      title: t.title,
+      en_title: t.en_title,
+      summary: t.summary
+    }));
+
+    renderTraceTable(retrieval.rankedAll, retrieval.topItems.map((x) => x.theory.id), retrieval.needFallbackCatalog);
+    stepText.textContent = `Step 2／2：已檢索出 ${retrievedPayload.length} 篇候選理論，正透過 Cloudflare Workers 呼叫 Groq AI 生成報告…`;
+
+    try {
+      const res = await fetch(state.apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "analyze",
+          mediaText,
+          retrievedTheories: retrievedPayload,
+          allTheoryCatalog: catalogPayload
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+      const result = data.result || {};
+      state.lastAnalysis = result;
+
+      const recIds = (result.recommendations || []).map((r) => r.id);
+      const activeTheories = recIds
+        .map((id) => state.theories.find((t) => t.id === id))
+        .filter(Boolean);
+      state.activeTheoriesForChat = activeTheories.length
+        ? activeTheories
+        : retrieval.topItems.map((x) => x.theory);
+
+      renderResults(result, data.model || "Groq", retrieval);
+      resetChatWithSuggestions(result.suggested_followups || []);
+      document.getElementById("resultsSection").classList.add("show");
+      switchResultTab("overview");
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      showAlert(`分析失敗：${err.message}。請確認 Cloudflare Worker 程式碼與 GROQ_API_KEY Secret 已部署。`);
+    } finally {
+      state.isAnalyzing = false;
+      btn.disabled = false;
+      loader.classList.remove("show");
+    }
+  }
+
+  function renderResults(result, modelName, retrieval) {
+    document.getElementById("resTextType").textContent = result.text_type || "媒體文本分析";
+    document.getElementById("resModelTag").textContent = `模型：${modelName}`;
+    document.getElementById("resRagModeTag").textContent = retrieval.needFallbackCatalog
+      ? "Hybrid RAG：關鍵字＋白名單語意補位"
+      : "RAG：JS 雙層關鍵字精準命中";
+    document.getElementById("resSummary").textContent = result.executive_summary || "已完成媒體文本分析。";
+
+    const recs = Array.isArray(result.recommendations) ? result.recommendations.slice(0, 3) : [];
+    document.getElementById("matchedCountTag").textContent = recs.length;
+
+    const cardsHtml = recs.map((rec) => {
+      const theory = state.theories.find((t) => t.id === rec.id) || {};
+      const traceItem = retrieval.rankedAll.find((x) => x.theory.id === rec.id);
+      const matched = traceItem ? traceItem.allMatched : [];
+      const cueHtml = matched.length
+        ? matched.slice(0, 5).map((kw) => `<span class="tag mint">🎯 ${escapeHtml(kw)}</span>`).join("")
+        : `<span class="tag cyan">✨ Wiki 白名單語意補位</span>`;
+
+      return `
+        <article class="theory-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div class="theory-title">${escapeHtml(rec.title || theory.title || rec.id)}</div>
+              <span class="theory-en">${escapeHtml(theory.en_title || "")}</span>
+            </div>
+            <span class="tag muted">${escapeHtml(theory.category || "傳播理論")}</span>
+          </div>
+          <div class="theory-scholar">學者／來源：${escapeHtml(theory.scholar || "Media Insight Wiki")}</div>
+          <div class="badge-row">${cueHtml}</div>
+          <div class="detail-box">
+            <strong>✦ 配對理由</strong>
+            ${escapeHtml(rec.match_reason || "")}
+          </div>
+          <div class="detail-box">
+            <strong>✦ 文本套用解析</strong>
+            ${escapeHtml(rec.key_application || "")}
+          </div>
+          <div class="card-actions">
+            <button class="ghost-btn" onclick="askAboutTheory('${escapeHtml(rec.id)}')">💬 用此理論追問</button>
+            <button class="ghost-btn" onclick="openTheoryModal('${escapeHtml(rec.id)}')">📖 查看 Wiki 筆記</button>
+            <a class="ghost-btn" href="${escapeHtml(theory.wiki_url || 'https://chunnnnray.github.io/media-insight-wiki/')}" target="_blank" rel="noopener">原版 Wiki ↗</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.getElementById("overviewTheoryGrid").innerHTML = cardsHtml;
+    document.getElementById("matchedTheoryGrid").innerHTML = cardsHtml;
+
+    const deep = result.deep_analysis || {};
+    document.getElementById("resDominant").textContent = deep.dominant_perspective || "—";
+    document.getElementById("resMissing").textContent = deep.missing_voices || "—";
+
+    const qs = Array.isArray(deep.critical_questions) ? deep.critical_questions : [];
+    document.getElementById("resCriticalQuestions").innerHTML = qs.map((q) => `
+      <button class="q-btn" onclick="sendQuickPrompt(this.dataset.prompt)" data-prompt="${escapeHtml(q)}">
+        <span>✦ ${escapeHtml(q)}</span>
+        <span style="color: var(--pink); font-size: 12px; flex-shrink: 0;">送去追問 →</span>
+      </button>
+    `).join("");
+
+    updateChatMeta();
+  }
+
+  function renderTraceTable(rankedAll, selectedIds, usedFallback) {
+    const maxScore = Math.max(1, rankedAll[0]?.score || 1);
+    const rows = rankedAll.map((item) => {
+      const isTop = selectedIds.includes(item.theory.id);
+      const pct = Math.min(100, Math.round((item.score / maxScore) * 100));
+      const core = item.matchedCore.length ? `核心(×3)：${item.matchedCore.join("、")}` : "";
+      const cue = item.matchedCue.length ? `線索(×1)：${item.matchedCue.join("、")}` : "";
+      const detail = [core, cue].filter(Boolean).join("<br>") || "<span style='color:var(--muted)'>無字面命中</span>";
+      return `
+        <tr style="${isTop ? 'background: rgba(240,142,200,0.08);' : ''}">
+          <td>
+            <strong>${escapeHtml(item.theory.title)}</strong>
+            ${isTop ? '<br><span class="tag pink" style="margin-top:5px;">送交 Groq 候選</span>' : ''}
+          </td>
+          <td>
+            <strong>${item.score} 分</strong>
+            <div class="score-track"><div class="score-fill" style="width:${pct}%"></div></div>
+          </td>
+          <td>${detail}</td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("traceTableWrap").innerHTML = `
+      <p style="font-size: 12.5px; color: var(--ink-sub); margin-bottom: 10px;">
+        檢索策略：<strong>${usedFallback ? "字面命中偏低，已附上完整 Wiki 白名單供語意補位" : "已由前端 JS 選出 Top 3 高分理論送交 Groq"}</strong>
+      </p>
+      <table class="trace-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">WIKI 理論條目</th>
+            <th style="width: 20%;">RAG 權重分</th>
+            <th>命中關鍵字明細</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  /* ================= 延伸追問對話 ================= */
+  function updateChatMeta() {
+    const names = state.activeTheoriesForChat.map((t) => t.title).join("、") || "Wiki 知識庫";
+    document.getElementById("chatContextMeta").textContent =
+      `[CONTEXT] 文本 ${state.currentMediaText.length} 字 ｜ 脈絡理論：${names}`;
+  }
+
+  function resetChatWithSuggestions(suggestions) {
+    state.chatHistory = [];
+    document.getElementById("chatStream").innerHTML = `
+      <div class="bubble sys">✅ 已載入本次分析結果，可直接延伸追問，或點名其他 Wiki 理論進行跨視角比較</div>
+    `;
+    const fallbackSug = [
+      "如果改用東方主義的角度分析這篇文本，會有什麼不同？",
+      "這則文本忽略了哪些群體的視角？請舉出具體句子。",
+      "如果我是編輯，該如何把這段文本改寫得更平衡多元？"
+    ];
+    const list = suggestions.length >= 2 ? suggestions.slice(0, 3) : fallbackSug;
+    document.getElementById("quickFollowups").innerHTML = list.map((q) => `
+      <button class="quick-q" onclick="sendQuickPrompt(this.dataset.prompt)" data-prompt="${escapeHtml(q)}">
+        › ${escapeHtml(q)}
+      </button>
+    `).join("");
+  }
+
+  function resetChat() {
+    if (state.lastAnalysis) {
+      resetChatWithSuggestions(state.lastAnalysis.suggested_followups || []);
+    }
+  }
+
+  function appendBubble(role, content) {
+    const stream = document.getElementById("chatStream");
+    const div = document.createElement("div");
+    div.className = `bubble ${role}`;
+    if (role === "assistant") {
+      div.innerHTML = renderLightMarkdown(content);
+    } else {
+      div.textContent = content;
+    }
+    stream.appendChild(div);
+    stream.scrollTop = stream.scrollHeight;
+    return div;
+  }
+
+  function sendQuickPrompt(text) {
+    document.getElementById("chatInput").value = text;
+    document.getElementById("chatCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    sendFollowUp();
+  }
+
+  function askAboutTheory(id) {
+    const theory = state.theories.find((t) => t.id === id);
+    if (!theory) return;
+    sendQuickPrompt(`請更深入運用「${theory.title}」拆解這段媒體文本的敘事策略，並給我一個寫報告的觀察切入點。`);
+  }
+
+  async function sendFollowUp() {
+    if (state.isChatting) return;
+    const input = document.getElementById("chatInput");
+    const question = input.value.trim();
+    if (!question || !state.currentMediaText) return;
+    if (isPlaceholderEndpoint(state.apiEndpoint)) { openApiModal(); return; }
+
+    input.value = "";
+    state.isChatting = true;
+    document.getElementById("chatSendBtn").disabled = true;
+
+    const added = detectMentionedTheories(question);
+    if (added.length > 0) {
+      state.activeTheoriesForChat = [...state.activeTheoriesForChat, ...added];
+      updateChatMeta();
+      appendBubble("sys", `📎 已從 Wiki 動態補載理論：${added.map((t) => t.title).join("、")}`);
+    }
+
+    appendBubble("user", question);
+    const thinking = appendBubble("assistant", "正在結合 Wiki 理論資料思考中…");
+
+    try {
+      const res = await fetch(state.apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "followup",
+          mediaText: state.currentMediaText,
+          retrievedTheories: state.activeTheoriesForChat,
+          previousAnalysis: state.lastAnalysis,
+          history: state.chatHistory,
+          followUpQuestion: question
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      const reply = data.reply || "抱歉，目前無法產生回覆。";
+      thinking.innerHTML = renderLightMarkdown(reply);
+      state.chatHistory.push({ role: "user", content: question });
+      state.chatHistory.push({ role: "assistant", content: reply });
+    } catch (err) {
+      thinking.textContent = `追問失敗：${err.message}`;
+    } finally {
+      state.isChatting = false;
+      document.getElementById("chatSendBtn").disabled = false;
+      const stream = document.getElementById("chatStream");
+      stream.scrollTop = stream.scrollHeight;
+    }
+  }
+
+  /* ================= 導覽、搜尋與範例 ================= */
+  function switchView(viewName, scrollTop = false) {
+    ["lab", "library", "cases", "about"].forEach((v) => {
+      document.getElementById(`view-${v}`).classList.toggle("active", v === viewName);
+    });
+    document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
+    const navMap = { lab: "nav-lab", library: "nav-library", cases: "nav-cases", about: "nav-about" };
+    if (scrollTop && viewName === "lab") {
+      document.getElementById("nav-home").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (navMap[viewName]) {
+      document.getElementById(navMap[viewName]).classList.add("active");
+    }
+  }
+
+  function switchResultTab(tabName) {
+    document.querySelectorAll(".res-tab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.rtab === tabName);
+    });
+    ["overview", "matched", "trace"].forEach((t) => {
+      document.getElementById(`rtab-${t}`).classList.toggle("active", t === tabName);
+    });
+  }
+
+  function loadPreset(key) {
+    const found = DEMO_CASES.find((c) => c.key === key);
+    if (!found) return;
+    switchView("lab");
+    hideAlert();
+    const ta = document.getElementById("mediaTextInput");
+    ta.value = found.text;
+    document.getElementById("charCount").textContent = `${ta.value.length} / 2000`;
+    ta.focus();
+  }
+
+  function clearInput() {
+    document.getElementById("mediaTextInput").value = "";
+    document.getElementById("charCount").textContent = "0 / 2000";
+    hideAlert();
+  }
+
+  function runGlobalSearch() {
+    const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+    state.libSearch = q;
+    switchView("library");
+    renderLibrary();
+  }
+
+  function filterLibrary(cat, btnEl) {
+    state.libFilter = cat;
+    state.libSearch = "";
+    document.getElementById("globalSearchInput").value = "";
+    document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderLibrary();
+  }
+
+  function renderLibrary() {
+    const filtered = state.theories.filter((t) => {
+      const catOk = state.libFilter === "all" || t.category === state.libFilter;
+      if (!catOk) return false;
+      if (!state.libSearch) return true;
+      const hay = [
+        t.title, t.en_title, t.scholar, t.summary, t.taiwan_case,
+        ...(t.core_keywords || []), ...(t.cue_keywords || [])
+      ].join(" ").toLowerCase();
+      return hay.includes(state.libSearch);
+    });
+
+    const grid = document.getElementById("libraryGrid");
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="deep-box" style="grid-column:1/-1; text-align:center;">找不到符合「${escapeHtml(state.libSearch)}」的 Wiki 條目，請嘗試其他關鍵字。</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((t) => `
+      <article class="theory-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div class="theory-title">${escapeHtml(t.title)}</div>
+            <span class="theory-en">${escapeHtml(t.en_title || "")}</span>
+          </div>
+          <span class="tag pink">${escapeHtml(t.category || "理論")}</span>
+        </div>
+        <div class="theory-scholar">${escapeHtml(t.scholar || "")}</div>
+        <p style="font-size:13.5px; color:var(--ink-sub); margin-bottom:14px;">${escapeHtml(t.summary)}</p>
+        <div class="card-actions">
+          <button class="ghost-btn" onclick="openTheoryModal('${escapeHtml(t.id)}')">📖 展開完整筆記</button>
+          <a class="ghost-btn" href="${escapeHtml(t.wiki_url || 'https://chunnnnray.github.io/media-insight-wiki/')}" target="_blank" rel="noopener">原版 Wiki ↗</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderCases() {
+    document.getElementById("casesGrid").innerHTML = DEMO_CASES.map((c) => `
+      <article class="case-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <h3 class="theory-title">${c.icon} ${escapeHtml(c.title)}</h3>
+        </div>
+        <div class="badge-row">
+          ${c.tags.map((tg) => `<span class="tag cyan"># ${escapeHtml(tg)}</span>`).join("")}
+        </div>
+        <p class="case-excerpt">${escapeHtml(c.text)}</p>
+        <div class="card-actions" style="border-top:none; padding-top:4px;">
+          <button class="btn-analyze" style="padding: 9px 14px; font-size: 13px;" onclick="loadPreset('${c.key}')">
+            ✦ 載入至 AI 分析工具 →
+          </button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function openTheoryModal(id) {
+    const t = state.theories.find((x) => x.id === id);
+    if (!t) return;
+    const qs = (t.analytical_questions || []).map((q) => `<li>${escapeHtml(q)}</li>`).join("");
+    document.getElementById("theoryModalBody").innerHTML = `
+      <div class="modal-head">
+        <h3>${escapeHtml(t.title)}</h3>
+        <button class="modal-close" onclick="closeTheoryModal()">×</button>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:4px;">${escapeHtml(t.en_title || "")}</div>
+      <div class="theory-scholar" style="margin-bottom:14px;">代表學者：${escapeHtml(t.scholar || "—")}</div>
+      <div class="detail-box"><strong>Ⅰ. 核心概念解析</strong>${escapeHtml(t.summary)}</div>
+      <div class="detail-box"><strong>Ⅱ. 台灣實務案例對照</strong>${escapeHtml(t.taiwan_case || "—")}</div>
+      <div class="detail-box"><strong>Ⅲ. 媒體分析觀察提問</strong><ul style="padding-left:18px; margin-top:4px;">${qs}</ul></div>
+      <div class="detail-box"><strong>RAG 雙層關鍵字索引</strong>核心：${escapeHtml((t.core_keywords || []).join("、"))}<br />線索：${escapeHtml((t.cue_keywords || []).join("、"))}</div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <button class="ghost-btn" onclick="closeTheoryModal()">關閉</button>
+        <a class="btn-analyze" style="width:auto; padding:8px 16px; font-size:13px; text-decoration:none;" href="${escapeHtml(t.wiki_url || 'https://chunnnnray.github.io/media-insight-wiki/')}" target="_blank" rel="noopener">前往原版 Wiki ↗</a>
+      </div>
+    `;
+    document.getElementById("theoryModal").classList.add("open");
+  }
+  function closeTheoryModal() {
+    document.getElementById("theoryModal").classList.remove("open");
+  }
+
+  function openApiModal() {
+    document.getElementById("apiEndpointInput").value =
+      isPlaceholderEndpoint(state.apiEndpoint) ? "" : state.apiEndpoint;
+    document.getElementById("apiModal").classList.add("open");
+  }
+  function closeApiModal() {
+    document.getElementById("apiModal").classList.remove("open");
+  }
+
+  async function saveApiEndpoint() {
+    const val = document.getElementById("apiEndpointInput").value.trim().replace(/\/+$/, "");
+    if (!/^https?:\/\/.+/.test(val)) {
+      alert("請輸入完整的 https:// 開頭 Cloudflare Worker 網址！");
+      return;
+    }
+    localStorage.setItem("miw2_api_endpoint", val);
+    state.apiEndpoint = val;
+    closeApiModal();
+    hideAlert();
+    const ok = await checkBackendHealth();
+    if (ok) {
+      showAlert("✅ Cloudflare Worker 連線驗證成功！現在可以點擊範例或貼上文本開始分析。", "info");
+    } else {
+      showAlert("⚠️ 無法連線至該 Worker 網址，請確認網址正確且已按 Deploy。", "error");
+    }
+  }
+
+  document.getElementById("apiModal").addEventListener("click", (e) => {
+    if (e.target.id === "apiModal") closeApiModal();
+  });
+  document.getElementById("theoryModal").addEventListener("click", (e) => {
+    if (e.target.id === "theoryModal") closeTheoryModal();
+  });
+
+  window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
