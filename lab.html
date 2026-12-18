@@ -44,7 +44,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 細緻像素掃描線質感（低透明度，不影響閱讀） */
     body::after {
       content: "";
       position: fixed;
@@ -60,14 +59,12 @@
       );
     }
 
-    /* ================= 整體寬敞雙欄佈局 ================= */
     .layout {
       display: grid;
       grid-template-columns: 232px minmax(0, 1fr);
       min-height: 100vh;
     }
 
-    /* ================= 左側導覽欄 ================= */
     .sidebar {
       position: sticky;
       top: 0;
@@ -254,7 +251,6 @@
       padding-left: 2px;
     }
 
-    /* ================= 右側主畫面 ================= */
     .main-area {
       position: relative;
       background:
@@ -264,7 +260,6 @@
       overflow-x: hidden;
     }
 
-    /* ===== Hero 暮色像素城市橫幅 ===== */
     .hero-banner {
       position: relative;
       min-height: 292px;
@@ -406,7 +401,6 @@
       letter-spacing: 1.2px;
     }
 
-    /* ===== 主內容容器（寬敞留白） ===== */
     .content-wrap {
       position: relative;
       z-index: 5;
@@ -418,7 +412,6 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* ===== 核心發光切角卡片（對應附圖 AI 媒體分析工具） ===== */
     .cyber-frame {
       position: relative;
       padding: 2px;
@@ -505,6 +498,28 @@
       display: flex;
       flex-direction: column;
     }
+
+    .active-source-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: rgba(116, 204, 255, 0.1);
+      border: 1px solid rgba(116, 204, 255, 0.28);
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+    .active-source-bar.show { display: flex; }
+    .active-source-bar a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .active-source-bar a:hover { text-decoration: underline; }
 
     .media-textarea {
       width: 100%;
@@ -593,7 +608,6 @@
     }
     .sub-action-link:hover { color: var(--ink-sub); }
 
-    /* ===== 提示橫幅與載入狀態 ===== */
     .alert-bar {
       display: none;
       padding: 13px 16px;
@@ -653,7 +667,6 @@
       100% { background-position: -200% 0; }
     }
 
-    /* ===== 分析結果區塊（分析完成後平滑展開，寬敞不擁擠） ===== */
     .results-section {
       display: none;
       margin-bottom: 40px;
@@ -884,7 +897,6 @@
       background: rgba(240, 142, 200, 0.14);
     }
 
-    /* RAG Trace 表格 */
     .trace-table {
       width: 100%;
       border-collapse: collapse;
@@ -919,7 +931,6 @@
       background: linear-gradient(90deg, var(--pink), var(--cyan));
     }
 
-    /* ===== 延伸追問對話面板（內嵌於結果區，寬敞易讀） ===== */
     .chat-card {
       margin-top: 26px;
       background: var(--bg-panel);
@@ -1056,10 +1067,7 @@
     .chat-send:hover:not(:disabled) { filter: brightness(1.08); }
     .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* ===== 底部「✦ 探索更多」三欄卡片（完全對應附圖） ===== */
-    .explore-head {
-      margin-bottom: 16px;
-    }
+    .explore-head { margin-bottom: 16px; }
 
     .explore-grid {
       display: grid;
@@ -1116,7 +1124,6 @@
       transform: translateX(3px);
     }
 
-    /* ===== 次頁面共用樣式（理論圖書館 / 案例頁 / 關於頁） ===== */
     .page-header-bar {
       display: flex;
       justify-content: space-between;
@@ -1140,6 +1147,7 @@
       font-family: inherit;
       font-size: 12.5px;
       cursor: pointer;
+      transition: all 0.15s;
     }
     .filter-pill.active, .filter-pill:hover {
       border-color: var(--pink);
@@ -1151,19 +1159,37 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+    .case-card:hover {
+      border-color: rgba(116, 204, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    .case-source-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
     }
     .case-excerpt {
       font-size: 13.5px;
       color: var(--ink-sub);
       background: rgba(15, 17, 38, 0.65);
       border-left: 3px solid var(--cyan);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 6px;
-      line-height: 1.72;
+      line-height: 1.68;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .about-grid {
@@ -1173,7 +1199,6 @@
       margin-top: 18px;
     }
 
-    /* ===== Modal 視窗 ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1229,7 +1254,6 @@
     }
     .modal-input:focus { border-color: var(--cyan); }
 
-    /* ===== 響應式 ===== */
     @media (max-width: 980px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar {
@@ -1257,7 +1281,6 @@
   <!-- ================= 左側導覽欄 ================= -->
   <aside class="sidebar">
     <div class="brand-box">
-      <!-- 像素開書 Logo SVG -->
       <svg class="brand-icon" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <rect x="29" y="2" width="4" height="4" fill="#F08EC8"/>
         <rect x="30" y="0" width="2" height="8" fill="#FFD6EE"/>
@@ -1292,11 +1315,12 @@
       <button class="nav-item" id="nav-library" onclick="switchView('library')">
         <span class="nav-icon">📖</span>
         <span>傳播理論</span>
-        <span class="count-pill" id="kbCountBadge">8</span>
+        <span class="count-pill" id="kbCountBadge">16</span>
       </button>
       <button class="nav-item" id="nav-cases" onclick="switchView('cases')">
         <span class="nav-icon">🔍</span>
         <span>媒體案例</span>
+        <span class="count-pill" id="casesCountBadge">41</span>
       </button>
       <button class="nav-item active" id="nav-lab" onclick="switchView('lab')">
         <span class="nav-icon">🤖</span>
@@ -1314,7 +1338,6 @@
     </nav>
 
     <div class="sidebar-bottom">
-      <!-- 像素城市塔樓剪影 -->
       <svg class="sidebar-city-art" viewBox="0 0 200 84" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <rect x="14" y="42" width="22" height="42" fill="#232652"/>
         <rect x="19" y="48" width="4" height="4" fill="#F08EC8"/>
@@ -1348,7 +1371,6 @@
 
   <!-- ================= 右側主區域 ================= -->
   <main class="main-area">
-    <!-- 像素暮色城市 Hero Banner（純向量像素畫，無外部圖檔依賴） -->
     <header class="hero-banner">
       <svg class="hero-svg-bg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
         <defs>
@@ -1365,23 +1387,17 @@
           </radialGradient>
         </defs>
         <rect width="1200" height="320" fill="url(#skyGrad)"/>
-
-        <!-- 星星點綴 -->
         <rect x="110" y="34" width="4" height="4" fill="#FFE4F5"/>
         <rect x="260" y="24" width="3" height="3" fill="#BFE7FF"/>
         <rect x="420" y="40" width="4" height="4" fill="#FFFFFF"/>
         <rect x="760" y="28" width="4" height="4" fill="#FFE4F5"/>
         <rect x="860" y="54" width="3" height="3" fill="#BFE7FF"/>
         <rect x="1130" y="36" width="4" height="4" fill="#FFFFFF"/>
-
-        <!-- 右側發光大月球 -->
         <circle cx="965" cy="112" r="92" fill="url(#moonGlow)"/>
         <circle cx="965" cy="112" r="56" fill="#B8C4F8" opacity="0.88"/>
         <rect x="938" y="88" width="16" height="12" fill="#9AA8E6" opacity="0.7"/>
         <rect x="976" y="114" width="22" height="14" fill="#9AA8E6" opacity="0.65"/>
         <rect x="948" y="130" width="14" height="10" fill="#9AA8E6" opacity="0.55"/>
-
-        <!-- 左側像素夢幻粉紫雲朵 -->
         <g opacity="0.88">
           <rect x="0" y="54" width="140" height="24" fill="#E39BCE"/>
           <rect x="20" y="36" width="90" height="22" fill="#F2B3DA"/>
@@ -1392,8 +1408,6 @@
           <rect x="820" y="136" width="180" height="20" fill="#E5A2CD" opacity="0.7"/>
           <rect x="920" y="152" width="280" height="22" fill="#C584C2" opacity="0.72"/>
         </g>
-
-        <!-- 遠景像素高樓剪影 -->
         <g fill="#3E3B78" opacity="0.85">
           <rect x="40" y="148" width="38" height="172"/>
           <rect x="90" y="170" width="46" height="150"/>
@@ -1410,8 +1424,6 @@
           <rect x="1065" y="112" width="54" height="208"/>
           <rect x="1130" y="154" width="70" height="166"/>
         </g>
-
-        <!-- 近景深色像素大樓與霓虹燈窗 -->
         <g fill="#232250">
           <rect x="0" y="180" width="74" height="140"/>
           <rect x="82" y="196" width="56" height="124"/>
@@ -1423,8 +1435,6 @@
           <rect x="1048" y="88" width="6" height="36"/>
           <rect x="1096" y="162" width="104" height="158"/>
         </g>
-
-        <!-- 建築物發光像素窗戶 -->
         <g>
           <rect x="868" y="180" width="6" height="8" fill="#F08EC8"/>
           <rect x="882" y="180" width="6" height="8" fill="#74CCFF"/>
@@ -1443,27 +1453,19 @@
           <rect x="1134" y="178" width="6" height="8" fill="#74CCFF"/>
           <rect x="1152" y="194" width="6" height="8" fill="#FFE082"/>
         </g>
-
-        <!-- 左側前景斜角屋頂與眺望城市的像素黑貓 -->
         <polygon points="0,168 480,262 480,320 0,320" fill="#181A3A"/>
         <polygon points="0,164 480,258 480,266 0,172" fill="#3B427E"/>
-        <!-- 像素貓咪剪影（坐於左側屋頂眺望城市） -->
         <g transform="translate(154, 118)">
-          <!-- 耳朵 -->
           <rect x="10" y="0" width="6" height="8" fill="#171936"/>
           <rect x="24" y="0" width="6" height="8" fill="#171936"/>
           <rect x="12" y="2" width="2" height="4" fill="#F08EC8"/>
           <rect x="26" y="2" width="2" height="4" fill="#F08EC8"/>
-          <!-- 頭部 -->
           <rect x="8" y="6" width="24" height="18" fill="#171936"/>
           <rect x="28" y="10" width="4" height="10" fill="#2A2E5E"/>
-          <!-- 頸部與粉紅小領巾亮點 -->
           <rect x="10" y="24" width="20" height="4" fill="#F08EC8"/>
-          <!-- 身體 -->
           <rect x="4" y="28" width="28" height="32" fill="#171936"/>
           <rect x="2" y="40" width="32" height="26" fill="#171936"/>
           <rect x="26" y="32" width="6" height="24" fill="#262A59"/>
-          <!-- 翹起的尾巴 -->
           <rect x="34" y="54" width="10" height="6" fill="#171936"/>
           <rect x="42" y="42" width="6" height="16" fill="#171936"/>
           <rect x="46" y="34" width="6" height="10" fill="#262A59"/>
@@ -1495,40 +1497,36 @@
       </div>
     </header>
 
-    <!-- ================= 主內容區 ================= -->
     <div class="content-wrap">
-      <!-- ==================== 視圖一：AI 分析工具（首頁） ==================== -->
+      <!-- ==================== 視圖一：AI 分析工具 ==================== -->
       <section id="view-lab" class="page-view active">
         <div class="cyber-frame">
           <div class="cyber-frame-inner">
             <div class="tool-head">
               <div>
                 <h2 class="section-title"><span class="star-accent">✦</span> AI 媒體分析工具</h2>
-                <p class="tool-desc">貼上任何新聞、影評或社群文案，由輕量 RAG 檢索 Wiki 理論庫並產生深度分析！</p>
+                <p class="tool-desc">貼上任何新聞、影評或社群文案，由輕量 RAG 檢索 16 篇 Wiki 理論庫並產生深度分析！</p>
               </div>
-              <div class="demo-chips-row">
-                <button class="demo-chip" onclick="loadPreset('movie')">🎬 電影影評</button>
-                <button class="demo-chip" onclick="loadPreset('news')">📰 交通新聞</button>
-                <button class="demo-chip" onclick="loadPreset('ad')">🛍️ 輕奢文案</button>
-                <button class="demo-chip" onclick="loadPreset('ai_grief')">🤖 AI 復活報導</button>
-              </div>
+              <div class="demo-chips-row" id="quickDemoChips"></div>
             </div>
 
             <div class="tool-grid">
               <div class="textarea-wrap">
+                <div class="active-source-bar" id="activeSourceBar">
+                  <span id="activeSourceLabel"></span>
+                  <a id="activeSourceLink" href="#" target="_blank" rel="noopener">查看原始頁面 ↗</a>
+                </div>
                 <textarea
                   id="mediaTextInput"
                   class="media-textarea"
                   maxlength="4000"
-                  placeholder="例如：這則新聞如何呈現特定的社會議題？&#10;或直接貼上你想分析的文章、影評、社群貼文、廣告文案，也可以點擊上方快速範例一鍵載入…"
+                  placeholder="例如：這則新聞如何呈現特定的社會議題？&#10;或直接貼上你想分析的文章、影評、社群貼文，也可以點擊上方快速範例或左側「媒體案例」一鍵載入…"
                 ></textarea>
                 <span class="char-counter" id="charCount">0 / 2000</span>
               </div>
 
               <div class="tool-side-col">
-                <!-- 像素全息資料面板裝飾圖 -->
                 <svg class="holo-art" viewBox="0 0 190 108" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                  <!-- 後方浮動小視窗 -->
                   <rect x="64" y="6" width="84" height="50" fill="#23285C" stroke="#74CCFF" stroke-width="2"/>
                   <rect x="64" y="6" width="84" height="11" fill="#3B428C"/>
                   <rect x="70" y="10" width="4" height="4" fill="#F08EC8"/>
@@ -1536,19 +1534,16 @@
                   <rect x="74" y="25" width="48" height="4" fill="#9AA5EA"/>
                   <rect x="74" y="34" width="60" height="4" fill="#74CCFF"/>
                   <rect x="74" y="43" width="38" height="4" fill="#F08EC8"/>
-                  <!-- 左下文字卡片 -->
                   <rect x="18" y="44" width="76" height="48" fill="#1A1E47" stroke="#B89BFF" stroke-width="2"/>
                   <rect x="26" y="54" width="22" height="16" fill="#2E3572"/>
                   <rect x="54" y="56" width="30" height="4" fill="#F08EC8"/>
                   <rect x="54" y="64" width="24" height="4" fill="#9AA5EA"/>
                   <rect x="26" y="76" width="58" height="4" fill="#74CCFF"/>
-                  <!-- 右下長條圖視窗 -->
                   <rect x="102" y="40" width="74" height="54" fill="#1C204C" stroke="#F08EC8" stroke-width="2"/>
                   <rect x="114" y="74" width="8" height="12" fill="#74CCFF"/>
                   <rect x="128" y="64" width="8" height="22" fill="#B89BFF"/>
                   <rect x="142" y="56" width="8" height="30" fill="#F08EC8"/>
                   <rect x="156" y="48" width="8" height="38" fill="#74CCFF"/>
-                  <!-- 星星閃光 -->
                   <rect x="10" y="24" width="4" height="4" fill="#F08EC8"/>
                   <rect x="166" y="18" width="4" height="4" fill="#74CCFF"/>
                   <rect x="44" y="18" width="3" height="3" fill="#FFFFFF"/>
@@ -1575,7 +1570,6 @@
           <div class="skel" style="width: 86%;"></div>
         </div>
 
-        <!-- 分析結果展開區 -->
         <div id="resultsSection" class="results-section">
           <div class="result-tabs">
             <button class="res-tab-btn active" data-rtab="overview" onclick="switchResultTab('overview')">
@@ -1590,7 +1584,6 @@
             </button>
           </div>
 
-          <!-- 分頁 1：分析總覽 -->
           <div id="rtab-overview" class="res-panel active">
             <div class="summary-banner">
               <div class="badge-row">
@@ -1629,12 +1622,10 @@
             <div class="q-list" id="resCriticalQuestions"></div>
           </div>
 
-          <!-- 分頁 2：推薦理論詳情 -->
           <div id="rtab-matched" class="res-panel">
             <div class="theory-grid" id="matchedTheoryGrid"></div>
           </div>
 
-          <!-- 分頁 3：RAG 檢索紀錄 -->
           <div id="rtab-trace" class="res-panel">
             <div class="summary-banner" style="border-left-color: var(--cyan); border-color: rgba(116,204,255,0.35);">
               <div class="badge-row">
@@ -1647,7 +1638,6 @@
             <div id="traceTableWrap"></div>
           </div>
 
-          <!-- 延伸追問對話視窗（延續本次分析脈絡） -->
           <div class="chat-card" id="chatCard">
             <div class="chat-card-head">
               <div>
@@ -1674,7 +1664,6 @@
           </div>
         </div>
 
-        <!-- 底部：✦ 探索更多（完全對應附圖三張卡片） -->
         <div class="explore-head">
           <h2 class="section-title"><span class="star-accent">✦</span> 探索更多</h2>
         </div>
@@ -1695,7 +1684,7 @@
             </svg>
             <div class="explore-info">
               <h3>傳播理論知識庫</h3>
-              <p>認識理論，理解媒體</p>
+              <p>16 篇核心理論與議題</p>
             </div>
             <span class="explore-arrow">›</span>
           </button>
@@ -1712,7 +1701,7 @@
             </svg>
             <div class="explore-info">
               <h3>媒體案例分析</h3>
-              <p>解析現象，連結理論</p>
+              <p>IMDb 2026 × 報導者專題</p>
             </div>
             <span class="explore-arrow">›</span>
           </button>
@@ -1755,10 +1744,14 @@
       <section id="view-cases" class="page-view">
         <div class="page-header-bar">
           <div>
-            <h2 class="section-title"><span class="star-accent">✦</span> 精選媒體案例實測庫</h2>
-            <p class="tool-desc">涵蓋電影評論、時事新聞、社群廣告與台灣 AI 議題，點擊任一案例即可直接載入 AI 分析工具測試。</p>
+            <h2 class="section-title"><span class="star-accent">✦</span> 2026 真實媒體案例庫</h2>
+            <p class="tool-desc" id="casesMetaDesc">收錄 IMDb 2026 熱門電影與《報導者》2026 深度專題，附原始出處連結，一鍵載入 AI 診斷。</p>
           </div>
-          <button class="ghost-btn" onclick="switchView('lab')">← 返回 AI 分析工具</button>
+          <div class="filter-pills" id="caseFilterPills">
+            <button class="filter-pill active" onclick="filterCases('all', this)">全部案例</button>
+            <button class="filter-pill" onclick="filterCases('IMDb 2026 電影', this)">🎬 IMDb 2026 電影</button>
+            <button class="filter-pill" onclick="filterCases('報導者深度專題', this)">📰 報導者深度專題</button>
+          </div>
         </div>
         <div class="theory-grid" id="casesGrid"></div>
       </section>
@@ -1779,7 +1772,7 @@
             <span class="tag cyan">GitHub Pages × Cloudflare Workers × Groq API</span>
           </div>
           <p class="summary-text">
-            本專案旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者貼上新聞報導、電影評論或廣告文案後，前端 JavaScript 先對 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
+            本專案旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者可從 <code>cases.json</code> 挑選 2026 年 IMDb 熱門電影或《報導者》深度專題，或自行貼上任何媒體文本；前端 JavaScript 先對 16 篇 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
           </p>
         </div>
 
@@ -1788,16 +1781,16 @@
             <h4>⚙️ 系統技術架構</h4>
             <p>
               • 前端介面與部署：HTML／CSS／JavaScript + GitHub Pages<br />
-              • 結構化知識庫：<code>theories.json</code>（核心詞 ×3 ＋ 線索詞 ×1 雙層索引）<br />
+              • 結構化雙資料庫：<code>theories.json</code>（16 篇理論）＋ <code>cases.json</code>（41 則真實案例）<br />
               • API 代理與金鑰保護：Cloudflare Workers（加密儲存 <code>GROQ_API_KEY</code> Secret）<br />
-              • 生成式 AI 模型：Groq API（結構化 JSON 分析 ＋ 多輪對話）
+              • 生成式 AI 模型：Groq API（<code>openai/gpt-oss-120b</code>）
             </p>
           </div>
           <div class="deep-box">
             <h4>✨ 2.0 版本核心突破</h4>
             <p>
               • Hybrid 輕量 RAG：字面命中偏低時自動啟用 Wiki 白名單語意補位，避免幻覺。<br />
-              • RAG 過程完全透明：提供 <code>Trace</code> 計分表，清楚檢視每一篇理論的命中線索。<br />
+              • 真實案例與可查證性：採客觀摘錄＋來源徽章＋原文連結，兼顧著作權與媒體素養實作。<br />
               • 動態切換理論追問：追問中提及新理論名稱時，自動補載 Wiki 定義進行跨理論比較。
             </p>
           </div>
@@ -1819,7 +1812,7 @@
       type="url"
       id="apiEndpointInput"
       class="modal-input"
-      placeholder="https://https://media-insight-api.aa4561300.workers.dev/"
+      placeholder="https://media-insight-api.aa4561300.workers.dev/"
     />
     <p style="font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;">
       此設定會暫存在瀏覽器 <code>localStorage</code> 方便即時測試。正式繳交前，也請將同一個網址貼進 <code>lab.html</code> 程式碼頂端的 <code>DEFAULT_API_ENDPOINT</code>，讓老師與助教一開啟網頁即可免設定直接使用。
@@ -1839,7 +1832,6 @@
 <script>
   // =========================================================================
   // ★ 部署前請把下方網址換成你剛驗證成功的 Cloudflare Worker 網址 ★
-  // 例如：const DEFAULT_API_ENDPOINT = "https://media-insight-api.你的帳號.workers.dev";
   // =========================================================================
   const DEFAULT_API_ENDPOINT = "https://media-insight-api.aa4561300.workers.dev/";
 
@@ -1853,169 +1845,89 @@
       summary: "媒體透過「選擇」與「凸顯」事件的特定面向，定義問題、歸因責任與暗示解方，同時忽略其他脈絡，進而影響閱聽人對議題的理解。",
       analytical_questions: [
         "文本選擇了哪一個切入角度或情緒標籤來定義這件事？",
-        "哪些人物或立場被放進聚光燈下，又有哪些聲音被省略？",
-        "標題與形容詞如何暗示讀者的責任歸屬或價值判斷？"
+        "哪些人物或立場被放進聚光燈下，又有哪些聲音被省略？"
       ],
-      core_keywords: ["框架理論", "框架", "Framing", "Entman", "新聞框架", "凸顯", "詮釋架構"],
-      cue_keywords: ["角度", "標題", "片面", "強調", "忽略", "歸咎", "形容", "包裝", "帶風向", "單一觀點", "爭議", "報導", "新聞"],
-      taiwan_case: "台灣重大交通或社會事件報導中，媒體常透過『個人疏失』或『制度缺陷』不同框架，引導公眾產生截然不同的究責方向。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "orientalism",
-      title: "東方主義",
-      en_title: "Orientalism",
-      category: "傳播理論",
-      scholar: "Edward Said",
-      summary: "西方文化與媒體長期以自身為理性、現代的中心，將東方建構為神祕、落後、被動或充滿異國情調的「他者」，藉此正當化文化與權力的不對等。",
-      analytical_questions: [
-        "文本如何描繪西方與亞洲／東方角色的性格與能動性？",
-        "誰掌握敘事主導權與拯救者位置，誰被放在陪襯或奇觀位置？",
-        "是否反覆使用神祕、武術、古老傳統等單一文化刻板印象？"
-      ],
-      core_keywords: ["東方主義", "Orientalism", "薩依德", "Said", "他者", "異國情調", "後殖民"],
-      cue_keywords: ["好萊塢", "西方", "亞洲", "東方", "白人", "救世主", "英雄", "神祕", "古老", "武術", "配角", "陪襯", "刻板印象", "電影", "影評"],
-      taiwan_case: "好萊塢動作片或國際媒體報導台灣與亞洲城市時，常以霓虹夜市、神祕儀式作為背景符號，卻鮮少賦予在地角色複雜的敘事主體性。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "media-representation",
-      title: "媒體再現與刻板印象",
-      en_title: "Media Representation",
-      category: "傳播理論",
-      scholar: "Stuart Hall",
-      summary: "媒體並非像鏡子般直接反映現實，而是透過符號、影像與語言主動『建構』特定族群、性別與階級的意義，長期重複便形成難以鬆動的刻板印象。",
-      analytical_questions: [
-        "文本賦予不同性別、族群或職業角色什麼樣的固定形象？",
-        "這些描繪強化了既有社會偏見，還是提供了多元反轉的再現？",
-        "誰擁有發言權來定義這個群體的樣貌？"
-      ],
-      core_keywords: ["媒體再現", "再現", "Representation", "Stuart Hall", "霍爾", "刻板印象", "符號建構"],
-      cue_keywords: ["角色", "形象", "女性", "男性", "族群", "少數", "弱勢", "標籤", "描繪", "主導權", "陪襯", "性別", "廣告", "影評", "偏見"],
-      taiwan_case: "台灣早期家事與保健食品廣告常將照顧者預設為女性形象，近年部分品牌開始透過多元家庭與男性育兒再現打破單一性別框架。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "agenda-setting",
-      title: "議程設定理論",
-      en_title: "Agenda-Setting Theory",
-      category: "傳播理論",
-      scholar: "Maxwell McCombs & Donald Shaw",
-      summary: "媒體未必能決定人們『怎麼想』，卻非常擅長透過版面篇幅、頭條位置與重複曝光，決定人們『去想哪些事』，將媒體議程轉化為公眾議程。",
-      analytical_questions: [
-        "文本透過何種曝光強度或緊迫感，讓這個議題看起來比其他事更重要？",
-        "有哪些結構性議題可能因為版面排擠而被推到公眾視野之外？",
-        "高頻率討論是否進一步引導了公眾對該議題屬性的評價？"
-      ],
-      core_keywords: ["議程設定", "Agenda-Setting", "McCombs", "Shaw", "公眾議程", "媒體議程", "顯著性"],
-      cue_keywords: ["頭條", "焦點", "熱搜", "洗版", "關注", "版面", "連日", "議題", "重要", "輿論", "排擠", "討論度", "新聞"],
-      taiwan_case: "台灣電視新聞與社群熱搜常連續多日聚焦單一娛樂或行車糾紛，使原本同步進行的政策修法或公共預算議題失去公眾能見度。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "spiral-of-silence",
-      title: "沉默螺旋理論",
-      en_title: "Spiral of Silence",
-      category: "傳播理論",
-      scholar: "Elisabeth Noelle-Neumann",
-      summary: "人們因害怕在群體中遭到孤立，會持續偵測周遭的『意見氣候』；當感覺自己屬於少數派時便傾向保持沉默，使看似多數的聲音更加放大，形成螺旋效應。",
-      analytical_questions: [
-        "文本或留言區是否營造出『大家都這樣想』的壓倒性意見氣候？",
-        "反對意見是否面臨貼標籤、出征或道德施壓，導致不同立場者不敢發聲？",
-        "看似一致的輿論，究竟是真實多數，還是沉默螺旋下的放大結果？"
-      ],
-      core_keywords: ["沉默螺旋", "Spiral of Silence", "意見氣候", "孤立恐懼", "多數意見", "從眾"],
-      cue_keywords: ["不敢說", "風向", "出征", "炎上", "留言區", "一面倒", "公審", "少數", "閉嘴", "孤立", "主流", "社群", "網紅", "抵制"],
-      taiwan_case: "台灣社群平台發生公關或網紅爭議時，強烈的單一風向常讓持中立或異議的網友選擇潛水，進一步強化輿論一面倒的錯覺。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "echo-chamber-filter-bubble",
-      title: "演算法推薦與同溫層效應",
-      en_title: "Algorithmic Recommendation & Echo Chambers",
-      category: "媒體議題",
-      scholar: "Eli Pariser / Cass Sunstein",
-      summary: "社群平台依據互動率與停留時間個人化推播內容，使使用者反覆接觸強化既有立場的資訊，進而加劇資訊繭房、極化對立與跨群體對話困難。",
-      analytical_questions: [
-        "這則內容是否刻意設計了高情緒喚起以博取演算法互動？",
-        "文本預設的目標讀者是否局限於特定同溫層，並將外部群體簡化為敵對立場？",
-        "平台推播機制如何放大了這段內容的擴散速度？"
-      ],
-      core_keywords: ["同溫層", "回音室", "過濾氣泡", "Echo Chamber", "Filter Bubble", "演算法", "資訊繭房", "極化"],
-      cue_keywords: ["推播", "流量", "演算法", "按讚", "分享", "轉發", "觸及", "社群", "極端", "對立", "貼文", "短影音", "脆", "Threads"],
-      taiwan_case: "台灣社群使用者在選舉或消費抵制議題中，常因演算法持續推播相似立場貼文，而對另一群人的真實想法感到陌生與震驚。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "consumerism-commodity-fetishism",
-      title: "消費文化與符號消費",
-      en_title: "Consumer Culture & Sign Consumption",
-      category: "傳播理論",
-      scholar: "Jean Baudrillard",
-      summary: "當代廣告與行銷不再只販售商品的實用功能，而是販售附加在商品上的身分認同、階級品味與情感幻想（符號價值），促使消費者透過購買建構理想自我。",
-      analytical_questions: [
-        "這則文案主要強調商品的實際功用，還是在販售某種理想生活與身分象徵？",
-        "文本如何製造匱乏感或焦慮，讓讀者覺得『擁有它才算成功／被愛』？",
-        "品牌把哪些抽象情感綁定在商品上？"
-      ],
-      core_keywords: ["符號消費", "布希亞", "Baudrillard", "消費文化", "擬像", "符號價值", "商品拜物教"],
-      cue_keywords: ["廣告", "文案", "限量", "質感", "高級", "輕奢", "犒賞", "值得擁有", "夢想", "品味", "生活風格", "網美", "業配", "團購", "品牌"],
-      taiwan_case: "台灣社群常見的精品開箱、質感生活選物與限定聯名行銷，往往將日常用品轉化為展現生活品味與社群認同的符號。",
-      wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
-    },
-    {
-      id: "digital-afterlife-affordances",
-      title: "數位逝者、科技能供性與 AI 哀悼倫理",
-      en_title: "Digital Afterlife, Affordances & Generative Ghosts",
-      category: "媒體議題",
-      scholar: "Timothy Recuber / Morris & Brubaker / Hollanek & Nowaczyk-Basińska",
-      summary: "數位媒體的能供性讓逝者遺存轉化為『數位靈魂』並帶來現代『復魅』；生成式 AI 更催生可互動的『生成式幽靈』，在療癒陪伴之外引發雙向同意、死後尊嚴與二次死亡等倫理難題。",
-      analytical_questions: [
-        "這則 AI 復活或數位紀念案例採用『再現』還是『轉世』的擬人化隱喻？",
-        "是否同時尊重資料捐贈者（逝者）尊嚴與在世互動者的同意權？",
-        "商業化運作背後是否存在廣告置入、心理依賴或服務終止造成的二次死亡風險？"
-      ],
-      core_keywords: ["數位逝者", "數位靈魂", "生成式幽靈", "能供性", "復魅", "AI 復活", "哀悼倫理", "雙向同意", "二次死亡"],
-      cue_keywords: ["AI復活", "復活", "逝者", "哀悼", "悼念", "過世", "亡者", "紀念帳號", "虛擬化身", "語音重建", "深偽", "Deepfake", "包小柏", "豬哥亮"],
-      taiwan_case: "2025 年台灣出現豬哥亮 AI 登台與包小柏為已逝女兒及企業家重建 AI 虛擬形象等案例，引發社會對 AI 復活商業化與哀悼倫理的熱議。",
+      core_keywords: ["框架理論", "框架", "Framing", "Entman"],
+      cue_keywords: ["角度", "標題", "強調", "忽略", "報導", "新聞", "制度"],
+      taiwan_case: "台灣重大公共議題報導中，媒體常透過不同框架引導公眾究責方向。",
       wiki_url: "https://chunnnnray.github.io/media-insight-wiki/"
     }
   ];
 
-  const DEMO_CASES = [
-    {
-      key: "movie",
-      icon: "🎬",
-      title: "好萊塢動作片跨文化影評",
-      tags: ["東方主義", "媒體再現"],
-      text: "【影評】好萊塢最新動作大片《霓虹邊境》雖然主打跨文化合作，但敘事結構依舊相當熟悉：白人男主角身為失意的前特務，獨自踏入充斥紅燈籠與神祕古老武館的亞洲城市，只花了幾週訓練就超越當地練武數十年的師父，最終拯救整個街區免於黑幫威脅。片中幾位亞洲配角不是沉默寡言的武術導師，就是等待被拯救的溫順女性角色，幾乎沒有獨立的內心轉折，僅作為襯托西方英雄成長的異國背景。"
-    },
-    {
-      key: "news",
-      icon: "📰",
-      title: "鬧區交通擦撞與社群輿論新聞",
-      tags: ["框架理論", "沉默螺旋", "議程設定"],
-      text: "【即時新聞】鬧區路口昨夜再度發生汽機車擦撞意外，連日登上各大社群熱搜與新聞頭條。報導大篇幅聚焦於「年輕外送員疑似搶快、缺乏交通安全觀念」，並剪輯多位路人痛批外送族橫衝直撞的受訪畫面；留言區風向一面倒指責外送員，少數網友試圖提醒該路口長期缺乏左轉專用道與標線不清，卻立刻遭留言群起圍攻「別幫違規洗白」，後續幾乎無人再敢提出制度檢討。"
-    },
-    {
-      key: "ad",
-      icon: "🛍️",
-      title: "輕奢香氛品牌社群行銷文案",
-      tags: ["符號消費", "媒體再現"],
-      text: "【社群廣告文案】「給總是把世界扛在肩上的妳——今年秋天，妳值得一份真正屬於高級感生活的犒賞。」全新限量輕奢香氛系列，以巴黎左岸晨霧為靈感，只要在客廳點亮這顆香氛蠟燭，就能瞬間告別庸碌日常，展現懂生活的質感品味。許多質感部落客與網美開箱一致大推：「擁有它之後，連加班回家的疲憊都變得優雅！」限時預購中，慢一步就錯過成為理想自己的機會。"
-    },
-    {
-      key: "ai_grief",
-      icon: "🤖",
-      title: "台灣 AI 數位復活商業化報導",
-      tags: ["數位逝者", "AI 哀悼倫理"],
-      text: "【科技焦點】近年生成式 AI 讓「數位復活」走向商業化，台灣也陸續出現已故藝人透過 AI 影像與語音重返大型舞台、甚至有企業為過世創辦人打造 AI 虛擬化身出席典禮的案例。部分業者主打「只要上傳過世親人的語音與聊天紀錄，就能 24 小時以第一人稱與摯愛繼續對話」，宣稱能撫平喪親之痛；但學者也警告，若缺乏逝者生前同意或平台未來倒閉停服，可能對家屬造成更深層的「二次死亡」創傷。"
-    }
-  ];
+  const FALLBACK_CASES = [
+  {
+    "id": "imdb-03-the-odyssey",
+    "category": "IMDb 2026 電影",
+    "icon": "🎬",
+    "title": "#3 奧德賽",
+    "subtitle": "The Odyssey",
+    "source_name": "IMDb Best Of 2026",
+    "date": "2026",
+    "source_url": "https://www.imdb.com/title/tt33764258/",
+    "tags": [
+      "IMDb #3",
+      "任務",
+      "劍與涼鞋",
+      "★ 8.3"
+    ],
+    "text": "【IMDb 2026 熱門電影 #3｜奧德賽（The Odyssey，IMDb 評分 8.3）】The Stats: Christopher Nolan's big-budget adaptation of Homer's epic poem opened to $124 million domestically on its way to earning a whopping $1.8 billion at the worldwide box office (so far). The Odyssey will add to those receipts with a return to theaters in December and currently has an 8.4 rating among IMDb fans. The Plot: After the Trojan War, Odysseus faces a dangerous voyage back to Ithaca, meeting creatures like the Cyclops Polyphemus, Sirens, and Calypso along the way. Our Take: Believe it or not, there was uncertainty whether The Odyssey would become as big as it did. Considering Nolan dominated the Oscars with a biopic about a physicist that almost hit $1 billion at the box office, we never had any doubt he'd bring this home. The odyssey isn't over for Nolan and company; awards season is just around the corner."
+  },
+  {
+    "id": "imdb-15-the-devil-wears-prada-2",
+    "category": "IMDb 2026 電影",
+    "icon": "🎬",
+    "title": "#15 穿著Prada的惡魔2",
+    "subtitle": "The Devil Wears Prada 2",
+    "source_name": "IMDb Best Of 2026",
+    "date": "2026",
+    "source_url": "https://www.imdb.com/title/tt33612209/",
+    "tags": [
+      "IMDb #15",
+      "職場劇情片",
+      "謠言",
+      "★ 6.3"
+    ],
+    "text": "【IMDb 2026 熱門電影 #15｜穿著Prada的惡魔2（The Devil Wears Prada 2，IMDb 評分 6.3）】The Stats: With a worldwide gross of $693 million, the Prada sequel became the sixth-highest-grossing film of 2026 and pushed the franchise past the $1 billion mark. The Plot: Andy Sachs reunites with Miranda Priestly as they navigate their careers amid the decline of traditional magazine publishing. Our Take: Twenty years later, audiences were more than ready to jump back into the world of Runway magazine, bringing a new generation of fans and more than doubling the box office total of the first film. Hopefully, we won't have to wait another two decades for a follow-up!"
+  },
+  {
+    "id": "reporter-inclusive-education-in-taiwan",
+    "category": "報導者深度專題",
+    "icon": "📰",
+    "title": "從實驗到普及，走過30年的普特融合",
+    "subtitle": "普特融合30年的理想與現實",
+    "source_name": "報導者 The Reporter",
+    "date": "2026-12-17",
+    "source_url": "https://www.twreporter.org/topics/inclusive-education-in-taiwan",
+    "tags": [
+      "報導者",
+      "2026深度專題",
+      "調查報導"
+    ],
+    "text": "【報導者深度專題｜2026-12-17】《從實驗到普及，走過30年的普特融合》：《報導者》盤點目前融合教育在校園現場的問題，爬梳相關政策發展的脈絡，如何從高度理想性的實驗走向普特融合的全面趨勢，並從特教老師以及特教生的視角反思主體的真實經驗，試圖在高度對立的議題中找出解方。"
+  },
+  {
+    "id": "reporter-united-front-work-powered-by-influencers",
+    "category": "報導者深度專題",
+    "icon": "📰",
+    "title": "網紅流量下的統戰網絡",
+    "subtitle": "網紅流量下的統戰網絡",
+    "source_name": "報導者 The Reporter",
+    "date": "2026-04-07",
+    "source_url": "https://www.twreporter.org/topics/united-front-work-powered-by-influencers",
+    "tags": [
+      "報導者",
+      "2026深度專題",
+      "調查報導"
+    ],
+    "text": "【報導者深度專題｜2026-04-07】《網紅流量下的統戰網絡》：從2025年那場「館長」中國行可追溯出，一張以兩岸網紅為核心的傳播網絡已然成形。這條中共統戰宣傳鏈的關鍵，在於它的隱晦；甚至，已舉辦6年的「台北網紅節」、開播30年的《大陸尋奇》也成為其中一個關鍵節點。"
+  }
+];
 
   const state = {
     theories: [],
+    cases: [],
     kbSource: "載入中",
+    casesSource: "載入中",
     apiEndpoint: "",
     currentMediaText: "",
     activeTheoriesForChat: [],
@@ -2024,7 +1936,8 @@
     isAnalyzing: false,
     isChatting: false,
     libFilter: "all",
-    libSearch: ""
+    libSearch: "",
+    caseFilter: "all"
   };
 
   function escapeHtml(str) {
@@ -2078,6 +1991,7 @@
     document.getElementById("apiEndpointInput").value =
       isPlaceholderEndpoint(state.apiEndpoint) ? "" : state.apiEndpoint;
 
+    // 1. 載入 theories.json
     try {
       const res = await fetch("./theories.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2090,9 +2004,27 @@
       state.kbSource = `內建備援知識庫（${FALLBACK_THEORIES.length} 篇）`;
     }
 
+    // 2. 載入 cases.json
+    try {
+      const res = await fetch("./cases.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error("空案例");
+      state.cases = data;
+      state.casesSource = `cases.json（共 ${data.length} 則真實案例）`;
+    } catch {
+      state.cases = FALLBACK_CASES;
+      state.casesSource = `內建精選備援（${FALLBACK_CASES.length} 則）`;
+    }
+
     document.getElementById("kbCountBadge").textContent = state.theories.length;
+    document.getElementById("casesCountBadge").textContent = state.cases.length;
     document.getElementById("libraryMetaDesc").textContent =
       `目前載入來源：${state.kbSource}，作為 AI 媒體分析室之唯一 RAG 檢索白名單。`;
+    document.getElementById("casesMetaDesc").textContent =
+      `目前載入來源：${state.casesSource}（IMDb 2026 熱門電影 × 報導者 2026 深度專題），皆附原始出處連結。`;
+
+    renderQuickDemoChips();
     renderLibrary();
     renderCases();
 
@@ -2116,6 +2048,26 @@
     });
 
     await checkBackendHealth();
+  }
+
+  function renderQuickDemoChips() {
+    const picks = [];
+    const findById = (id) => state.cases.find((c) => c.id === id);
+    const preferredIds = [
+      "imdb-03-the-odyssey",
+      "imdb-15-the-devil-wears-prada-2",
+      "reporter-united-front-work-powered-by-influencers",
+      "reporter-inclusive-education-in-taiwan"
+    ];
+    for (const pid of preferredIds) {
+      const found = findById(pid);
+      if (found) picks.push(found);
+    }
+    const finalPicks = picks.length >= 2 ? picks : state.cases.slice(0, 4);
+    document.getElementById("quickDemoChips").innerHTML = finalPicks.map((c) => {
+      const shortLabel = c.title.length > 12 ? c.title.slice(0, 12) + "…" : c.title;
+      return `<button class="demo-chip" onclick="loadCaseById('${escapeHtml(c.id)}')">${c.icon || "✦"} ${escapeHtml(shortLabel)}</button>`;
+    }).join("");
   }
 
   async function checkBackendHealth() {
@@ -2150,7 +2102,6 @@
     }
   }
 
-  /* ================= 雙層權重輕量 RAG 檢索 ================= */
   function retrieveTheories(text, topK = 3) {
     const lower = (text || "").toLowerCase();
     const scored = state.theories.map((theory) => {
@@ -2200,14 +2151,13 @@
     return added;
   }
 
-  /* ================= 執行分析 ================= */
   async function runAnalysis() {
     if (state.isAnalyzing) return;
     hideAlert();
 
     const mediaText = document.getElementById("mediaTextInput").value.trim();
     if (mediaText.length < 15) {
-      showAlert("請先輸入至少 15 個字的媒體文本，或點擊上方範例快速體驗。");
+      showAlert("請先輸入至少 15 個字的媒體文本，或點擊上方範例／左側媒體案例快速載入。");
       return;
     }
     if (isPlaceholderEndpoint(state.apiEndpoint)) {
@@ -2393,7 +2343,6 @@
     `;
   }
 
-  /* ================= 延伸追問對話 ================= */
   function updateChatMeta() {
     const names = state.activeTheoriesForChat.map((t) => t.title).join("、") || "Wiki 知識庫";
     document.getElementById("chatContextMeta").textContent =
@@ -2500,7 +2449,6 @@
     }
   }
 
-  /* ================= 導覽、搜尋與範例 ================= */
   function switchView(viewName, scrollTop = false) {
     ["lab", "library", "cases", "about"].forEach((v) => {
       document.getElementById(`view-${v}`).classList.toggle("active", v === viewName);
@@ -2524,20 +2472,30 @@
     });
   }
 
-  function loadPreset(key) {
-    const found = DEMO_CASES.find((c) => c.key === key);
+  function loadCaseById(id) {
+    const found = state.cases.find((c) => c.id === id);
     if (!found) return;
     switchView("lab");
     hideAlert();
     const ta = document.getElementById("mediaTextInput");
     ta.value = found.text;
     document.getElementById("charCount").textContent = `${ta.value.length} / 2000`;
+
+    const bar = document.getElementById("activeSourceBar");
+    document.getElementById("activeSourceLabel").textContent =
+      `📌 已載入：${found.source_name}（${found.date}）｜${found.title}`;
+    const link = document.getElementById("activeSourceLink");
+    link.href = found.source_url || "#";
+    bar.classList.add("show");
+
     ta.focus();
+    window.scrollTo({ top: 180, behavior: "smooth" });
   }
 
   function clearInput() {
     document.getElementById("mediaTextInput").value = "";
     document.getElementById("charCount").textContent = "0 / 2000";
+    document.getElementById("activeSourceBar").classList.remove("show");
     hideAlert();
   }
 
@@ -2552,9 +2510,16 @@
     state.libFilter = cat;
     state.libSearch = "";
     document.getElementById("globalSearchInput").value = "";
-    document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll("#view-library .filter-pill").forEach((p) => p.classList.remove("active"));
     if (btnEl) btnEl.classList.add("active");
     renderLibrary();
+  }
+
+  function filterCases(cat, btnEl) {
+    state.caseFilter = cat;
+    document.querySelectorAll("#caseFilterPills .filter-pill").forEach((p) => p.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderCases();
   }
 
   function renderLibrary() {
@@ -2595,19 +2560,26 @@
   }
 
   function renderCases() {
-    document.getElementById("casesGrid").innerHTML = DEMO_CASES.map((c) => `
+    const filtered = state.cases.filter((c) => state.caseFilter === "all" || c.category === state.caseFilter);
+    document.getElementById("casesGrid").innerHTML = filtered.map((c) => `
       <article class="case-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <h3 class="theory-title">${c.icon} ${escapeHtml(c.title)}</h3>
+        <div class="case-source-row">
+          <span class="tag ${c.category === 'IMDb 2026 電影' ? 'pink' : 'cyan'}">${escapeHtml(c.source_name || c.category)}</span>
+          <span>${escapeHtml(c.date || "")}</span>
         </div>
-        <div class="badge-row">
-          ${c.tags.map((tg) => `<span class="tag cyan"># ${escapeHtml(tg)}</span>`).join("")}
+        <div>
+          <h3 class="theory-title">${c.icon || "✦"} ${escapeHtml(c.title)}</h3>
+          ${c.subtitle ? `<span class="theory-en">${escapeHtml(c.subtitle)}</span>` : ""}
+        </div>
+        <div class="badge-row" style="margin-bottom:2px;">
+          ${(c.tags || []).slice(0, 4).map((tg) => `<span class="tag muted"># ${escapeHtml(tg)}</span>`).join("")}
         </div>
         <p class="case-excerpt">${escapeHtml(c.text)}</p>
-        <div class="card-actions" style="border-top:none; padding-top:4px;">
-          <button class="btn-analyze" style="padding: 9px 14px; font-size: 13px;" onclick="loadPreset('${c.key}')">
-            ✦ 載入至 AI 分析工具 →
+        <div class="card-actions" style="border-top:none; padding-top:4px; align-items:center;">
+          <button class="btn-analyze" style="flex:1; padding: 8px 12px; font-size: 12.5px;" onclick="loadCaseById('${escapeHtml(c.id)}')">
+            ✦ 載入至 AI 分析 →
           </button>
+          ${c.source_url ? `<a class="ghost-btn" href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">查看原文 ↗</a>` : ""}
         </div>
       </article>
     `).join("");
