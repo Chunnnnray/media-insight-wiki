@@ -1768,15 +1768,41 @@
 
         <div class="summary-banner">
           <div class="badge-row">
-            <span class="tag pink">政大傳播碩士班期末專案</span>
+            <span class="tag pink">「生成式AI：文字與圖像生成的原理與實務」期末專案</span>
+            <span class="tag mint">政大傳播碩士班</span>
             <span class="tag cyan">GitHub Pages × Cloudflare Workers × Groq API</span>
           </div>
           <p class="summary-text">
-            本專案旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者可從 <code>cases.json</code> 挑選 2026 年 IMDb 熱門電影或《報導者》深度專題，或自行貼上任何媒體文本；前端 JavaScript 先對 16 篇 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
+            本網站為<strong>《生成式AI：文字與圖像生成的原理與實務》</strong>課程期末專案，旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者可從 <code>cases.json</code> 挑選 2026 年 IMDb 熱門電影或《報導者》深度專題，或自行貼上任何媒體文本；前端 JavaScript 先對 16 篇 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
           </p>
         </div>
 
-        <div class="about-grid">
+        <div class="sub-heading">
+          <span class="star-accent">✦</span>
+          <span>為什麼選擇 IMDb 與《報導者》作為內容來源？</span>
+        </div>
+        <div class="about-grid" style="margin-top: 0; margin-bottom: 24px;">
+          <div class="deep-box">
+            <h4>🎬 IMDb 2026 年度最受歡迎電影（大眾流行文化場域）</h4>
+            <p>
+              • <strong>貼近普羅大眾、降低理論門檻</strong>：IMDb 榜單彙整全球影迷的真實關注度與年度話題作品，讓使用者能從耳熟能詳的電影切入，把抽象的傳播理論轉化為具體可感的日常觀察。<br />
+              • <strong>多元敘事與跨理論分析價值</strong>：2026 年入榜作品橫跨科幻史詩、真實犯罪紀錄片、職場續集與改編電影，富含媒體再現、符號消費、男性凝視與媒介形式等討論切角，適合練習多理論交叉解析。
+            </p>
+          </div>
+          <div class="deep-box">
+            <h4>📰 《報導者》2026 深度專題（台灣公共新聞場域）</h4>
+            <p>
+              • <strong>非營利獨立媒體的高公信力與結構脈絡</strong>：《報導者》不受商業置入與即時流量演算法綁架，其深度調查能完整呈現台灣社會議題的制度背景與多方視角，適合用來對照框架理論、議程設定與守門人機制。<br />
+              • <strong>在地切身議題與著作權倫理示範</strong>：涵蓋融合教育、地方選舉、網紅統戰與環境風險等真實台灣議題；本站採「客觀摘錄＋標註日期來源＋原文連結」的引用方式，兼顧著作權與媒體素養的可查證精神。
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">
+          <span class="star-accent">✦</span>
+          <span>系統技術架構與 2.0 核心突破</span>
+        </div>
+        <div class="about-grid" style="margin-top: 0;">
           <div class="deep-box">
             <h4>⚙️ 系統技術架構</h4>
             <p>
@@ -1796,6 +1822,7 @@
           </div>
         </div>
       </section>
+
     </div>
   </main>
 </div>
@@ -1812,7 +1839,7 @@
       type="url"
       id="apiEndpointInput"
       class="modal-input"
-      placeholder="https://media-insight-api.aa4561300.workers.dev/"
+      placeholder="https://https://media-insight-api.aa4561300.workers.dev/"
     />
     <p style="font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;">
       此設定會暫存在瀏覽器 <code>localStorage</code> 方便即時測試。正式繳交前，也請將同一個網址貼進 <code>lab.html</code> 程式碼頂端的 <code>DEFAULT_API_ENDPOINT</code>，讓老師與助教一開啟網頁即可免設定直接使用。
