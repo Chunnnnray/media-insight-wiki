@@ -1254,6 +1254,147 @@
     }
     .modal-input:focus { border-color: var(--cyan); }
 
+
+    /* ===== 平行宇宙改寫器（三種媒介視角並排對照） ===== */
+    .universe-cta-bar {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(240, 142, 200, 0.14), rgba(184, 155, 255, 0.14), rgba(116, 204, 255, 0.12));
+      border: 1px dashed rgba(240, 142, 200, 0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .universe-cta-text {
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .universe-cta-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .universe-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .universe-empty {
+      background: var(--bg-panel);
+      border: 1px dashed rgba(184, 155, 255, 0.45);
+      border-radius: 14px;
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .universe-empty h3 {
+      font-size: 18px;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .universe-empty p {
+      max-width: 620px;
+      margin: 0 auto 18px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.72;
+    }
+
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .universe-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--lavender);
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .universe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(8, 9, 24, 0.48);
+    }
+    .universe-card.u-tabloid {
+      border-top-color: #FB7185;
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.08) 0%, rgba(25, 27, 58, 0.92) 32%);
+    }
+    .universe-card.u-threads {
+      border-top-color: #F08EC8;
+      background: linear-gradient(180deg, rgba(240, 142, 200, 0.09) 0%, rgba(25, 27, 58, 0.92) 32%);
+    }
+    .universe-card.u-public {
+      border-top-color: #6EE7B7;
+      background: linear-gradient(180deg, rgba(110, 231, 183, 0.08) 0%, rgba(25, 27, 58, 0.92) 32%);
+    }
+
+    .universe-kicker {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+    .universe-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+    .universe-headline {
+      background: rgba(15, 17, 38, 0.78);
+      border: 1px solid rgba(146, 156, 224, 0.2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.5;
+    }
+    .universe-body {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.75;
+      background: rgba(15, 17, 38, 0.5);
+      border-left: 3px solid var(--lavender);
+      border-radius: 6px;
+      padding: 11px 13px;
+      white-space: pre-line;
+    }
+    .u-tabloid .universe-body { border-left-color: #FB7185; }
+    .u-threads .universe-body { border-left-color: #F08EC8; }
+    .u-public .universe-body { border-left-color: #6EE7B7; }
+
+    .universe-decode {
+      background: rgba(116, 204, 255, 0.07);
+      border: 1px solid rgba(116, 204, 255, 0.22);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.65;
+    }
+    .universe-decode strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
     @media (max-width: 980px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar {
@@ -1268,7 +1409,7 @@
       .nav-item { width: auto; padding: 8px 12px; border-left: none; border-radius: 8px; }
       .sidebar-city-art { display: none; }
       .sidebar-bottom { padding: 12px 0 0; }
-      .tool-grid, .explore-grid, .deep-two-col, .about-grid { grid-template-columns: 1fr; }
+      .tool-grid, .explore-grid, .deep-two-col, .about-grid, .universe-grid { grid-template-columns: 1fr; }
       .holo-art { display: none; }
       .content-wrap { padding: 0 18px 48px; }
       .hero-banner { padding: 16px 18px 34px; }
@@ -1315,7 +1456,7 @@
       <button class="nav-item" id="nav-library" onclick="switchView('library')">
         <span class="nav-icon">📖</span>
         <span>傳播理論</span>
-        <span class="count-pill" id="kbCountBadge">16</span>
+        <span class="count-pill" id="kbCountBadge">22</span>
       </button>
       <button class="nav-item" id="nav-cases" onclick="switchView('cases')">
         <span class="nav-icon">🔍</span>
@@ -1505,7 +1646,7 @@
             <div class="tool-head">
               <div>
                 <h2 class="section-title"><span class="star-accent">✦</span> AI 媒體分析工具</h2>
-                <p class="tool-desc">貼上任何新聞、影評或社群文案，由輕量 RAG 檢索 16 篇 Wiki 理論庫並產生深度分析！</p>
+                <p class="tool-desc">貼上任何新聞、影評或社群文案，由輕量 RAG 檢索 22 篇 Wiki 理論庫並產生深度分析！</p>
               </div>
               <div class="demo-chips-row" id="quickDemoChips"></div>
             </div>
@@ -1582,6 +1723,10 @@
             <button class="res-tab-btn" data-rtab="trace" onclick="switchResultTab('trace')">
               <span>03 // RAG 檢索紀錄 Trace</span>
             </button>
+            <button class="res-tab-btn" data-rtab="parallel" onclick="openParallelUniverse(false)">
+              <span>04 // 🪞 平行宇宙改寫器</span>
+              <span class="tag pink">FUN</span>
+            </button>
           </div>
 
           <div id="rtab-overview" class="res-panel active">
@@ -1592,6 +1737,15 @@
                 <span class="tag mint" id="resRagModeTag">JS 雙層關鍵字檢索</span>
               </div>
               <p class="summary-text" id="resSummary"></p>
+              <div class="universe-cta-bar">
+                <div class="universe-cta-text">
+                  <strong>🪞 想知道同一件事換成不同媒體寫法，會怎麼帶風向嗎？</strong>
+                  <span>一鍵生成「聳動短影音」、「Threads 炎上」與「公共審議平衡」三種平行宇宙版本並排對照</span>
+                </div>
+                <button class="btn-analyze" style="width:auto; padding: 9px 16px; font-size: 13px;" onclick="openParallelUniverse(true)">
+                  <span>🪞 啟動平行宇宙改寫 →</span>
+                </button>
+              </div>
             </div>
 
             <div class="sub-heading">
@@ -1636,6 +1790,51 @@
               </p>
             </div>
             <div id="traceTableWrap"></div>
+          </div>
+
+          <div id="rtab-parallel" class="res-panel">
+            <div class="universe-toolbar">
+              <div>
+                <div class="sub-heading" style="margin: 0;">
+                  <span class="star-accent">🪞</span>
+                  <span>敘事框架「平行宇宙改寫器」｜同事件三種媒介視角</span>
+                </div>
+                <p class="tool-desc" style="margin-top: 3px;">
+                  將同一則媒體事件瞬間轉譯為三種台灣常見媒介語境，親眼體驗「框架選擇」如何左右情緒與歸責方向。
+                </p>
+              </div>
+              <button class="btn-analyze" id="parallelRunBtn" style="width:auto; padding: 9px 16px; font-size: 13px;" onclick="runParallelRewrites(true)">
+                <span>✦ 生成／重新改寫三種視角</span>
+              </button>
+            </div>
+
+            <div id="parallelLoading" class="loading-panel" style="margin-bottom: 18px;">
+              <div class="loading-row">
+                <span class="pixel-spinner"></span>
+                <span>正在開啟三個平行宇宙：同步生成「聳動短影音」、「Threads 脆友炎上」與「公共審議平衡」版本…</span>
+              </div>
+              <div class="universe-grid">
+                <div class="deep-box"><div class="skel" style="width:70%"></div><div class="skel" style="width:95%"></div><div class="skel" style="width:82%"></div></div>
+                <div class="deep-box"><div class="skel" style="width:65%"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div></div>
+                <div class="deep-box"><div class="skel" style="width:75%"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:85%"></div></div>
+              </div>
+            </div>
+
+            <div id="parallelAlert" class="alert-bar"></div>
+
+            <div id="parallelContent">
+              <div class="universe-empty">
+                <h3>🪞 準備好進入媒體框架的平行宇宙了嗎？</h3>
+                <p>
+                  點擊下方按鈕，AI 會保留目前分析文本的核心事實，並排改寫為
+                  <strong>📺 聳動流量新聞／短影音腳本版</strong>、<strong>🧵 Threads 脆友炎上帶風向版</strong>與
+                  <strong>📰 理想公共審議平衡版</strong>，並拆解每一版暗藏的傳播理論手法。
+                </p>
+                <button class="btn-analyze" style="width:auto; padding: 11px 22px;" onclick="runParallelRewrites(false)">
+                  <span>🪞 立即生成三種平行宇宙視角 →</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="chat-card" id="chatCard">
@@ -1684,7 +1883,7 @@
             </svg>
             <div class="explore-info">
               <h3>傳播理論知識庫</h3>
-              <p>16 篇核心理論與議題</p>
+              <p>22 篇核心理論與議題</p>
             </div>
             <span class="explore-arrow">›</span>
           </button>
@@ -1773,7 +1972,7 @@
             <span class="tag cyan">GitHub Pages × Cloudflare Workers × Groq API</span>
           </div>
           <p class="summary-text">
-            本網站為<strong>《生成式AI：文字與圖像生成的原理與實務》</strong>課程期末專案，旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者可從 <code>cases.json</code> 挑選 2026 年 IMDb 熱門電影或《報導者》深度專題，或自行貼上任何媒體文本；前端 JavaScript 先對 16 篇 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
+            本網站為<strong>《生成式AI：文字與圖像生成的原理與實務》</strong>課程期末專案，旨在縮短「閱讀傳播理論定義」與「解讀真實媒體文本」之間的斷層。使用者可從 <code>cases.json</code> 挑選 2026 年 IMDb 熱門電影或《報導者》深度專題，或自行貼上任何媒體文本；前端 JavaScript 先對 22 篇 <code>theories.json</code> 進行雙層關鍵字權重檢索，再透過 Cloudflare Workers 安全代理呼叫 Groq LLM 生成結構化理論套用分析，並支援延續脈絡的多輪動態追問。
           </p>
         </div>
 
@@ -1807,7 +2006,7 @@
             <h4>⚙️ 系統技術架構</h4>
             <p>
               • 前端介面與部署：HTML／CSS／JavaScript + GitHub Pages<br />
-              • 結構化雙資料庫：<code>theories.json</code>（16 篇理論）＋ <code>cases.json</code>（41 則真實案例）<br />
+              • 結構化雙資料庫：<code>theories.json</code>（22 篇理論）＋ <code>cases.json</code>（41 則真實案例）<br />
               • API 代理與金鑰保護：Cloudflare Workers（加密儲存 <code>GROQ_API_KEY</code> Secret）<br />
               • 生成式 AI 模型：Groq API（<code>openai/gpt-oss-120b</code>）
             </p>
@@ -1817,6 +2016,7 @@
             <p>
               • Hybrid 輕量 RAG：字面命中偏低時自動啟用 Wiki 白名單語意補位，避免幻覺。<br />
               • 真實案例與可查證性：採客觀摘錄＋來源徽章＋原文連結，兼顧著作權與媒體素養實作。<br />
+              • 敘事框架「平行宇宙改寫器」：將同一事件並排改寫為短影音、Threads 炎上與公共審議三種視角，將抽象理論轉為有感的媒介實驗。<br />
               • 動態切換理論追問：追問中提及新理論名稱時，自動補載 Wiki 定義進行跨理論比較。
             </p>
           </div>
@@ -1839,7 +2039,7 @@
       type="url"
       id="apiEndpointInput"
       class="modal-input"
-      placeholder="https://https://media-insight-api.aa4561300.workers.dev/"
+      placeholder="https://media-insight-api.你的帳號.workers.dev"
     />
     <p style="font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;">
       此設定會暫存在瀏覽器 <code>localStorage</code> 方便即時測試。正式繳交前，也請將同一個網址貼進 <code>lab.html</code> 程式碼頂端的 <code>DEFAULT_API_ENDPOINT</code>，讓老師與助教一開啟網頁即可免設定直接使用。
@@ -1860,7 +2060,7 @@
   // =========================================================================
   // ★ 部署前請把下方網址換成你剛驗證成功的 Cloudflare Worker 網址 ★
   // =========================================================================
-  const DEFAULT_API_ENDPOINT = "https://media-insight-api.aa4561300.workers.dev/";
+  const DEFAULT_API_ENDPOINT = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
 
   const FALLBACK_THEORIES = [
     {
@@ -1962,6 +2162,9 @@
     chatHistory: [],
     isAnalyzing: false,
     isChatting: false,
+    isRewriting: false,
+    parallelRewrites: null,
+    parallelForText: "",
     libFilter: "all",
     libSearch: "",
     caseFilter: "all"
@@ -2253,6 +2456,7 @@
 
       renderResults(result, data.model || "Groq", retrieval);
       resetChatWithSuggestions(result.suggested_followups || []);
+      resetParallelUniverse();
       document.getElementById("resultsSection").classList.add("show");
       switchResultTab("overview");
       document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2494,9 +2698,263 @@
     document.querySelectorAll(".res-tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.rtab === tabName);
     });
-    ["overview", "matched", "trace"].forEach((t) => {
+    ["overview", "matched", "trace", "parallel"].forEach((t) => {
       document.getElementById(`rtab-${t}`).classList.toggle("active", t === tabName);
     });
+  }
+
+  /* ================= 敘事框架「平行宇宙改寫器」 ================= */
+  const UNIVERSE_META = [
+    {
+      key: "tabloid",
+      cssClass: "u-tabloid",
+      kicker: "UNIVERSE 01 // VIRAL SHORT-VIDEO",
+      name: "📺 聳動流量新聞／短影音腳本版",
+      theories: ["娛樂至死", "道德恐慌", "涵化理論"]
+    },
+    {
+      key: "threads",
+      cssClass: "u-threads",
+      kicker: "UNIVERSE 02 // SOCIAL POLARIZATION",
+      name: "🧵 Threads 脆友炎上帶風向版",
+      theories: ["沉默螺旋", "同溫層效應", "第三人效果"]
+    },
+    {
+      key: "public",
+      cssClass: "u-public",
+      kicker: "UNIVERSE 03 // DELIBERATIVE PUBLIC MEDIA",
+      name: "📰 理想公共審議平衡版",
+      theories: ["公共領域與審議民主", "框架理論", "媒體再現"]
+    }
+  ];
+
+  function resetParallelUniverse() {
+    state.parallelRewrites = null;
+    state.parallelForText = "";
+    const alertEl = document.getElementById("parallelAlert");
+    if (alertEl) alertEl.className = "alert-bar";
+    const contentEl = document.getElementById("parallelContent");
+    if (contentEl) {
+      contentEl.innerHTML = `
+        <div class="universe-empty">
+          <h3>🪞 準備好進入媒體框架的平行宇宙了嗎？</h3>
+          <p>
+            點擊下方按鈕，AI 會保留目前分析文本的核心事實，並排改寫為
+            <strong>📺 聳動流量新聞／短影音腳本版</strong>、<strong>🧵 Threads 脆友炎上帶風向版</strong>與
+            <strong>📰 理想公共審議平衡版</strong>，並拆解每一版暗藏的傳播理論手法。
+          </p>
+          <button class="btn-analyze" style="width:auto; padding: 11px 22px;" onclick="runParallelRewrites(false)">
+            <span>🪞 立即生成三種平行宇宙視角 →</span>
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  function openParallelUniverse(autoRun = false) {
+    switchResultTab("parallel");
+    document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (autoRun && (!state.parallelRewrites || state.parallelForText !== state.currentMediaText)) {
+      runParallelRewrites(false);
+    }
+  }
+
+  function parseParallelUniverses(rawReply) {
+    const text = String(rawReply || "").trim();
+    const cleaned = text.replace(/\*\*===/g, "===").replace(/===\*\*/g, "===");
+    const m1 = cleaned.indexOf("===UNIVERSE_1===");
+    const m2 = cleaned.indexOf("===UNIVERSE_2===");
+    const m3 = cleaned.indexOf("===UNIVERSE_3===");
+
+    if (m1 === -1 || m2 === -1 || m3 === -1) {
+      return null;
+    }
+
+    const slices = [
+      cleaned.slice(m1 + "===UNIVERSE_1===".length, m2).trim(),
+      cleaned.slice(m2 + "===UNIVERSE_2===".length, m3).trim(),
+      cleaned.slice(m3 + "===UNIVERSE_3===".length).trim()
+    ];
+
+    return slices.map((block, idx) => {
+      const getField = (label, nextLabels) => {
+        const nextPattern = nextLabels.length
+          ? `(?=${nextLabels.map((l) => `【${l}】`).join("|")}|$)`
+          : "$";
+        const rx = new RegExp(`【${label}】\s*([\s\S]*?)${nextPattern}`);
+        const match = block.match(rx);
+        return match ? match[1].trim() : "";
+      };
+
+      const headline = getField("標題", ["改寫文本", "框架手法拆解"]) || `平行宇宙版本 ${idx + 1}`;
+      const body = getField("改寫文本", ["框架手法拆解"]) || block;
+      const decode = getField("框架手法拆解", []) || "透過特定修辭與視角取捨，重塑閱聽人的注意力與責任歸屬判斷。";
+      return { headline, body, decode };
+    });
+  }
+
+  async function runParallelRewrites(forceRegenerate = false) {
+    if (state.isRewriting) return;
+    if (!state.currentMediaText) {
+      showAlert("請先分析一段媒體文本，再啟動平行宇宙改寫器。");
+      return;
+    }
+    if (isPlaceholderEndpoint(state.apiEndpoint)) {
+      openApiModal();
+      return;
+    }
+
+    if (!forceRegenerate && state.parallelRewrites && state.parallelForText === state.currentMediaText) {
+      renderParallelUniverses(state.parallelRewrites);
+      return;
+    }
+
+    state.isRewriting = true;
+    const btn = document.getElementById("parallelRunBtn");
+    const loader = document.getElementById("parallelLoading");
+    const alertEl = document.getElementById("parallelAlert");
+    btn.disabled = true;
+    alertEl.className = "alert-bar";
+    loader.classList.add("show");
+
+    const targetIds = [
+      "framing-theory",
+      "medium-is-the-message-amusing",
+      "moral-panic",
+      "spiral-of-silence",
+      "echo-chamber-filter-bubble",
+      "public-sphere-deliberative-democracy"
+    ];
+    const framingTheories = targetIds
+      .map((id) => state.theories.find((t) => t.id === id))
+      .filter(Boolean);
+    const contextTheories = framingTheories.length ? framingTheories : state.activeTheoriesForChat;
+
+    const rewritePrompt = `你現在是「媒體識讀平行宇宙框架實驗室」的示範導師。請根據上述原始媒體文本的核心事實（若原文為英文電影簡介，請一律改寫為自然流暢的台灣繁體中文），將「同一個事件／作品」改寫成以下 3 種截然不同的台灣媒介視角，讓使用者一眼看出框架與媒介形式如何改變閱讀感受：
+
+1. UNIVERSE_1（📺 聳動流量新聞／短影音腳本版）：模仿台灣流量媒體或 30 秒短影音口播風格，製造驚悚感、二元對立與情緒張力（示範「娛樂至死」、「道德恐慌」或「涵化理論」）。
+2. UNIVERSE_2（🧵 Threads 脆友炎上帶風向版）：模仿台灣 Threads（脆）上高互動的帶風向貼文語氣（例如「只有我覺得…嗎？」、「真的看不下去」），營造一面倒的道德意見氣候（示範「沉默螺旋」、「同溫層效應」或「第三人效果」）。
+3. UNIVERSE_3（📰 理想公共審議平衡版）：模仿高品質獨立公共新聞語氣，納入結構脈絡與被忽略的聲音，避免情緒貼標籤，並在結尾留下一個開放式公民思辨提問（示範「公共領域與審議民主」、「框架理論」與「多元再現」）。
+
+【嚴格輸出格式規定】：請務必完全照以下標記輸出，不要加上多餘前言或結語，每個版本約 100～150 字即可：
+
+===UNIVERSE_1===
+【標題】（15～28字吸睛標題）
+【改寫文本】（該媒介視角的真實感改寫內容）
+【框架手法拆解】（2句話點出此版本運用了哪些修辭／情緒／歸責操作，並對應相關傳播理論）
+===UNIVERSE_2===
+【標題】（一句具爭議感或共鳴感的脆文開頭金句）
+【改寫文本】（該媒介視角的真實感改寫內容）
+【框架手法拆解】（2句話點出此版本如何營造意見氣候與同溫層，並對應相關傳播理論）
+===UNIVERSE_3===
+【標題】（中性、具結構視角的公共新聞標題）
+【改寫文本】（該媒介視角的平衡改寫內容）
+【框架手法拆解】（2句話點出此版本如何補回被忽略的聲音與制度脈絡，並對應相關傳播理論）`;
+
+    try {
+      const res = await fetch(state.apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "followup",
+          mediaText: state.currentMediaText,
+          retrievedTheories: contextTheories,
+          previousAnalysis: state.lastAnalysis,
+          history: [],
+          followUpQuestion: rewritePrompt
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+      const reply = data.reply || "";
+      const parsed = parseParallelUniverses(reply);
+      state.parallelForText = state.currentMediaText;
+      state.parallelRewrites = parsed || { rawFallback: reply };
+      renderParallelUniverses(state.parallelRewrites);
+    } catch (err) {
+      alertEl.textContent = `平行宇宙改寫失敗：${err.message}。請稍後再試一次。`;
+      alertEl.className = "alert-bar show error";
+    } finally {
+      state.isRewriting = false;
+      btn.disabled = false;
+      loader.classList.remove("show");
+    }
+  }
+
+  function renderParallelUniverses(data) {
+    const container = document.getElementById("parallelContent");
+    if (!data) return;
+
+    if (data.rawFallback) {
+      container.innerHTML = `
+        <div class="deep-box">
+          <h4>🪞 平行宇宙三視角改寫結果</h4>
+          <div style="font-size:14px; color:var(--ink); line-height:1.8;">${renderLightMarkdown(data.rawFallback)}</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="universe-grid">
+        ${data.map((u, idx) => {
+          const meta = UNIVERSE_META[idx] || UNIVERSE_META[0];
+          return `
+            <article class="universe-card ${meta.cssClass}">
+              <div>
+                <div class="universe-kicker">${meta.kicker}</div>
+                <div class="universe-name">${meta.name}</div>
+              </div>
+              <div class="badge-row" style="margin-bottom:0;">
+                ${meta.theories.map((t) => `<span class="tag muted"># ${escapeHtml(t)}</span>`).join("")}
+              </div>
+              <div class="universe-headline">${escapeHtml(u.headline)}</div>
+              <div class="universe-body">${escapeHtml(u.body)}</div>
+              <div class="universe-decode">
+                <strong>🔍 框架手法拆解</strong>
+                ${escapeHtml(u.decode)}
+              </div>
+              <div class="card-actions">
+                <button class="ghost-btn" id="copy-u-${idx}" onclick="copyUniverseText(${idx})">📋 複製改寫</button>
+                <button class="ghost-btn" onclick="askAboutUniverse(${idx})">💬 用這版去追問</button>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  async function copyUniverseText(idx) {
+    if (!Array.isArray(state.parallelRewrites) || !state.parallelRewrites[idx]) return;
+    const u = state.parallelRewrites[idx];
+    const meta = UNIVERSE_META[idx];
+    const full = `【${meta.name}】
+${u.headline}
+
+${u.body}
+
+🔍 框架拆解：${u.decode}`;
+    try {
+      await navigator.clipboard.writeText(full);
+      const btn = document.getElementById(`copy-u-${idx}`);
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = "✅ 已複製！";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    } catch {
+      alert("瀏覽器限制自動複製，請手動反白複製內容。");
+    }
+  }
+
+  function askAboutUniverse(idx) {
+    if (!Array.isArray(state.parallelRewrites) || !state.parallelRewrites[idx]) return;
+    const u = state.parallelRewrites[idx];
+    const meta = UNIVERSE_META[idx];
+    const prompt = `請對照原始文本與剛生成的「${meta.name}」（標題：${u.headline}），具體分析這個改寫版本在詞彙選擇、情緒喚起與責任歸屬上，如何改變了閱聽人的判斷？`;
+    sendQuickPrompt(prompt);
   }
 
   function loadCaseById(id) {
