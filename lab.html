@@ -1811,7 +1811,7 @@
             <div id="parallelLoading" class="loading-panel" style="margin-bottom: 18px;">
               <div class="loading-row">
                 <span class="pixel-spinner"></span>
-                <span>正在開啟三個平行宇宙：同步生成「聳動短影音」、「Threads 脆友炎上」與「公共審議平衡」版本…</span>
+                <span id="parallelLoadingText">正在開啟三個平行宇宙：同步生成「聳動短影音」、「Threads 脆友炎上」與「公共審議平衡」版本…</span>
               </div>
               <div class="universe-grid">
                 <div class="deep-box"><div class="skel" style="width:70%"></div><div class="skel" style="width:95%"></div><div class="skel" style="width:82%"></div></div>
@@ -2381,6 +2381,60 @@
     return added;
   }
 
+  /* ================= Token 精簡與 Groq 429 自動冷卻重試 ================= */
+  function compactTheoriesForFollowUp(list) {
+    return (list || []).slice(0, 4).map((t) => ({
+      id: t.id,
+      title: t.title,
+      en_title: t.en_title,
+      summary: (t.summary || "").slice(0, 90)
+    }));
+  }
+
+  function compactAnalysisForFollowUp(analysis) {
+    if (!analysis) return null;
+    return {
+      text_type: analysis.text_type || "",
+      executive_summary: (analysis.executive_summary || "").slice(0, 160),
+      recommendations: (analysis.recommendations || []).slice(0, 3).map((r) => ({
+        id: r.id,
+        title: r.title,
+        match_reason: (r.match_reason || "").slice(0, 80)
+      }))
+    };
+  }
+
+  async function postWorkerWithRetry(payload, onWaitMessage, maxRetries = 1) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      const res = await fetch(state.apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) return data;
+
+      const errMsg = data.error || `HTTP ${res.status}`;
+      const isRateLimit = res.status === 429 || /rate limit|tpm|try again in/i.test(errMsg);
+      if (isRateLimit && attempt < maxRetries) {
+        const m = errMsg.match(/try again in\s*([\d.]+)s/i);
+        let waitSec = m ? Math.ceil(parseFloat(m[1])) + 1 : 10;
+        waitSec = Math.min(20, Math.max(2, waitSec));
+        for (let s = waitSec; s > 0; s--) {
+          if (typeof onWaitMessage === "function") {
+            onWaitMessage(`⏳ Groq 免費額度每分鐘上限冷卻中，將於 ${s} 秒後自動重試…`);
+          }
+          await new Promise((r) => setTimeout(r, 1000));
+        }
+        if (typeof onWaitMessage === "function") {
+          onWaitMessage("🔄 正在自動重試連線 Groq AI…");
+        }
+        continue;
+      }
+      throw new Error(errMsg);
+    }
+  }
+
   async function runAnalysis() {
     if (state.isAnalyzing) return;
     hideAlert();
@@ -2419,29 +2473,25 @@
       matched_keywords: item.allMatched
     }));
 
-    const catalogPayload = state.theories.map((t) => ({
-      id: t.id,
-      title: t.title,
-      en_title: t.en_title,
-      summary: t.summary
-    }));
+    const catalogPayload = state.theories.map((t) =>
+      retrieval.needFallbackCatalog
+        ? { id: t.id, title: t.title, en_title: t.en_title, summary: (t.summary || "").slice(0, 48) }
+        : { id: t.id, title: t.title, en_title: t.en_title }
+    );
 
     renderTraceTable(retrieval.rankedAll, retrieval.topItems.map((x) => x.theory.id), retrieval.needFallbackCatalog);
     stepText.textContent = `Step 2／2：已檢索出 ${retrievedPayload.length} 篇候選理論，正透過 Cloudflare Workers 呼叫 Groq AI 生成報告…`;
 
     try {
-      const res = await fetch(state.apiEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const data = await postWorkerWithRetry(
+        {
           mode: "analyze",
-          mediaText,
+          mediaText: mediaText.slice(0, 1500),
           retrievedTheories: retrievedPayload,
           allTheoryCatalog: catalogPayload
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        },
+        (msg) => { stepText.textContent = msg; }
+      );
 
       const result = data.result || {};
       state.lastAnalysis = result;
@@ -2652,20 +2702,17 @@
     const thinking = appendBubble("assistant", "正在結合 Wiki 理論資料思考中…");
 
     try {
-      const res = await fetch(state.apiEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const data = await postWorkerWithRetry(
+        {
           mode: "followup",
-          mediaText: state.currentMediaText,
-          retrievedTheories: state.activeTheoriesForChat,
-          previousAnalysis: state.lastAnalysis,
-          history: state.chatHistory,
+          mediaText: state.currentMediaText.slice(0, 900),
+          retrievedTheories: compactTheoriesForFollowUp(state.activeTheoriesForChat),
+          previousAnalysis: compactAnalysisForFollowUp(state.lastAnalysis),
+          history: state.chatHistory.slice(-6),
           followUpQuestion: question
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        },
+        (msg) => { thinking.textContent = msg; }
+      );
       const reply = data.reply || "抱歉，目前無法產生回覆。";
       thinking.innerHTML = renderLightMarkdown(reply);
       state.chatHistory.push({ role: "user", content: question });
@@ -2778,12 +2825,16 @@
 
     return slices.map((block, idx) => {
       const getField = (label, nextLabels) => {
-        const nextPattern = nextLabels.length
-          ? `(?=${nextLabels.map((l) => `【${l}】`).join("|")}|$)`
-          : "$";
-        const rx = new RegExp(`【${label}】\s*([\s\S]*?)${nextPattern}`);
-        const match = block.match(rx);
-        return match ? match[1].trim() : "";
+        const startTag = `【${label}】`;
+        const sIdx = block.indexOf(startTag);
+        if (sIdx === -1) return "";
+        const contentStart = sIdx + startTag.length;
+        let contentEnd = block.length;
+        for (const nl of nextLabels) {
+          const nIdx = block.indexOf(`【${nl}】`, contentStart);
+          if (nIdx !== -1 && nIdx < contentEnd) contentEnd = nIdx;
+        }
+        return block.slice(contentStart, contentEnd).trim();
       };
 
       const headline = getField("標題", ["改寫文本", "框架手法拆解"]) || `平行宇宙版本 ${idx + 1}`;
@@ -2812,60 +2863,52 @@
     state.isRewriting = true;
     const btn = document.getElementById("parallelRunBtn");
     const loader = document.getElementById("parallelLoading");
+    const loaderTxt = document.getElementById("parallelLoadingText");
     const alertEl = document.getElementById("parallelAlert");
     btn.disabled = true;
     alertEl.className = "alert-bar";
+    if (loaderTxt) {
+      loaderTxt.textContent = "正在開啟三個平行宇宙：同步生成「聳動短影音」、「Threads 脆友炎上」與「公共審議平衡」版本…";
+    }
     loader.classList.add("show");
 
-    const targetIds = [
-      "framing-theory",
-      "medium-is-the-message-amusing",
-      "moral-panic",
-      "spiral-of-silence",
-      "echo-chamber-filter-bubble",
-      "public-sphere-deliberative-democracy"
+    // 精簡送出資料量，避免觸發 Groq 免費方案 8,000 TPM 上限
+    const lightTheories = [
+      { id: "framing-theory", title: "框架理論", summary: "透過選擇與凸顯影響歸責與解讀" },
+      { id: "spiral-of-silence", title: "沉默螺旋與同溫層", summary: "單一意見氣候放大情緒與從眾壓力" },
+      { id: "public-sphere-deliberative-democracy", title: "公共領域與審議民主", summary: "納入結構脈絡與多元聲音促成理性對話" }
     ];
-    const framingTheories = targetIds
-      .map((id) => state.theories.find((t) => t.id === id))
-      .filter(Boolean);
-    const contextTheories = framingTheories.length ? framingTheories : state.activeTheoriesForChat;
 
-    const rewritePrompt = `你現在是「媒體識讀平行宇宙框架實驗室」的示範導師。請根據上述原始媒體文本的核心事實（若原文為英文電影簡介，請一律改寫為自然流暢的台灣繁體中文），將「同一個事件／作品」改寫成以下 3 種截然不同的台灣媒介視角，讓使用者一眼看出框架與媒介形式如何改變閱讀感受：
-
-1. UNIVERSE_1（📺 聳動流量新聞／短影音腳本版）：模仿台灣流量媒體或 30 秒短影音口播風格，製造驚悚感、二元對立與情緒張力（示範「娛樂至死」、「道德恐慌」或「涵化理論」）。
-2. UNIVERSE_2（🧵 Threads 脆友炎上帶風向版）：模仿台灣 Threads（脆）上高互動的帶風向貼文語氣（例如「只有我覺得…嗎？」、「真的看不下去」），營造一面倒的道德意見氣候（示範「沉默螺旋」、「同溫層效應」或「第三人效果」）。
-3. UNIVERSE_3（📰 理想公共審議平衡版）：模仿高品質獨立公共新聞語氣，納入結構脈絡與被忽略的聲音，避免情緒貼標籤，並在結尾留下一個開放式公民思辨提問（示範「公共領域與審議民主」、「框架理論」與「多元再現」）。
-
-【嚴格輸出格式規定】：請務必完全照以下標記輸出，不要加上多餘前言或結語，每個版本約 100～150 字即可：
+    const rewritePrompt = `請依據上述文本核心事實（若原文為英文請改寫為台灣繁體中文），將同一事件改寫成 3 種台灣媒介視角，每版約 90～120 字，嚴格照以下標記輸出，勿加前言結語：
 
 ===UNIVERSE_1===
-【標題】（15～28字吸睛標題）
-【改寫文本】（該媒介視角的真實感改寫內容）
-【框架手法拆解】（2句話點出此版本運用了哪些修辭／情緒／歸責操作，並對應相關傳播理論）
+【標題】聳動流量新聞／30秒短影音爆款標題
+【改寫文本】製造驚悚感與二元對立的短影音口播稿
+【框架手法拆解】1～2句點出修辭操作與對應理論（娛樂至死／道德恐慌）
 ===UNIVERSE_2===
-【標題】（一句具爭議感或共鳴感的脆文開頭金句）
-【改寫文本】（該媒介視角的真實感改寫內容）
-【框架手法拆解】（2句話點出此版本如何營造意見氣候與同溫層，並對應相關傳播理論）
+【標題】Threads脆友帶風向開頭金句（如「只有我覺得…嗎」）
+【改寫文本】高情緒、營造一面倒風向的脆文語氣
+【框架手法拆解】1～2句點出意見氣候操作與對應理論（沉默螺旋／同溫層）
 ===UNIVERSE_3===
-【標題】（中性、具結構視角的公共新聞標題）
-【改寫文本】（該媒介視角的平衡改寫內容）
-【框架手法拆解】（2句話點出此版本如何補回被忽略的聲音與制度脈絡，並對應相關傳播理論）`;
+【標題】中性具結構視角的獨立公共新聞標題
+【改寫文本】補回制度脈絡與被忽略聲音，結尾留一個公民思辨提問
+【框架手法拆解】1～2句點出如何平衡視角與對應理論（公共領域／框架理論）`;
 
     try {
-      const res = await fetch(state.apiEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const data = await postWorkerWithRetry(
+        {
           mode: "followup",
-          mediaText: state.currentMediaText,
-          retrievedTheories: contextTheories,
-          previousAnalysis: state.lastAnalysis,
+          mediaText: state.currentMediaText.slice(0, 650),
+          retrievedTheories: lightTheories,
+          previousAnalysis: {
+            executive_summary: (state.lastAnalysis?.executive_summary || "").slice(0, 120)
+          },
           history: [],
           followUpQuestion: rewritePrompt
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        },
+        (msg) => { if (loaderTxt) loaderTxt.textContent = msg; },
+        2
+      );
 
       const reply = data.reply || "";
       const parsed = parseParallelUniverses(reply);
@@ -2873,7 +2916,7 @@
       state.parallelRewrites = parsed || { rawFallback: reply };
       renderParallelUniverses(state.parallelRewrites);
     } catch (err) {
-      alertEl.textContent = `平行宇宙改寫失敗：${err.message}。請稍後再試一次。`;
+      alertEl.textContent = `平行宇宙改寫失敗：${err.message}。若為 Groq 免費版每分鐘額度上限，請稍候 10 秒再點右上角重試。`;
       alertEl.className = "alert-bar show error";
     } finally {
       state.isRewriting = false;
@@ -2930,12 +2973,7 @@
     if (!Array.isArray(state.parallelRewrites) || !state.parallelRewrites[idx]) return;
     const u = state.parallelRewrites[idx];
     const meta = UNIVERSE_META[idx];
-    const full = `【${meta.name}】
-${u.headline}
-
-${u.body}
-
-🔍 框架拆解：${u.decode}`;
+    const full = `【${meta.name}】\n${u.headline}\n\n${u.body}\n\n🔍 框架拆解：${u.decode}`;
     try {
       await navigator.clipboard.writeText(full);
       const btn = document.getElementById(`copy-u-${idx}`);
